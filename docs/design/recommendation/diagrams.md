@@ -81,7 +81,7 @@ flowchart TD
     A[输入 C R A] --> B[G(j) = max R(j) 减 C(j) 与 0 的较大值]
     B --> Q{缺口总和大于 0}
     Q -- 否 --> D[complement 记为 0]
-    Q -- 是 --> E[F(p,j) = min G(j) 与 max A(p,j) 减 C(j)]
+    Q -- 是 --> E[F(p,j) = min G(j) 与 max A(p,j) 减 C(j) 与 0 的较大值]
     E --> H[complement = 所有 F 之和 除以 所有 G 之和]
     D --> I[输出补量 F 与互补度]
     H --> I
@@ -112,7 +112,7 @@ sequenceDiagram
     participant API as 推荐 API
     participant S as ScoringService
     participant DB as 画像与团队仓储
-    U->>API: GET /api/recommendations?top_k=5
+    U->>API: GET /api/v1/teams/{id}/recommendations?top_k=5
     API->>API: 校验 Token 与 top_k
     API->>DB: 查询画像与团队成员
     DB-->>API: members 与 profile
