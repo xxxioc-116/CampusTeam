@@ -6,8 +6,10 @@ Calls the REAL running HTTP backend with Python's standard library only
 acceptance chain from a fresh database:
 
     health -> register (2 students) -> login -> profile -> create project
-    -> configure team requirement -> apply -> approve (leader) -> recommend
-    -> invite -> accept invitation (invitee) -> team joined
+    -> configure team requirement -> apply -> approve (leader)
+    -> register candidate -> recommend -> pick SAME candidate from results
+    -> invite that candidate -> accept invitation (invitee)
+    -> re-read team members and assert candidate joined the target team
     -> ordinary user CANNOT read admin analytics (403)
     -> admin CAN read admin analytics (200) + audit logs (200)
 
@@ -161,12 +163,7 @@ def main() -> int:
     call("POST", f"/applications/{application_id}/transition", token=leader_token,
          data={"action": "accept"}, expect=200, label="leader accepts application")
 
-    # 10. recommendation (real scoring) then invite another candidate
-    rec = call("GET", f"/teams/{team_id}/recommendations", token=leader_token,
-               expect=200, label="recommendation")
-    ok(rec, isinstance(rec.body, (list, dict)), "recommendation returns payload")
-
-    # 11. leader invites a fresh candidate, invitee accepts via inbox transition
+    # 10. register the candidate FIRST so it is a real entry in the recommendation pool
     candidate_name = f"smoke_candidate_{suffix}"
     call("POST", "/auth/register", data={
         "username": candidate_name, "password": PASSWORD, "display_name": candidate_name,
@@ -177,12 +174,31 @@ def main() -> int:
     candidate_token = candidate_login.body["token"]
     candidate_id = candidate_login.body["user"]["id"]
     call("PATCH", "/profiles/me", token=candidate_token, data={
-        "abilities": [60, 90, 75, 65, 55], "skills": ["Python"],
+        "abilities": [100, 100, 80, 75, 70], "skills": ["Python", "Django"],
+        "goal": "干净环境冒烟",
+        "availability": [{"day": 1, "start": "18:00", "end": "21:00"}],
     }, expect=200, label="patch candidate profile")
 
+    # 11. recommendation: assert a REAL scored result and pick the SAME candidate from it
+    rec = call("GET", f"/teams/{team_id}/recommendations?top_k=50", token=leader_token,
+               expect=200, label="recommendation")
+    ok(rec, isinstance(rec.body, dict) and isinstance(rec.body.get("results"), list),
+       "recommendation results is a list")
+    rows = rec.body["results"]
+    ok(rec, len(rows) >= 1, "recommendation returns non-empty results")
+    matched = [row for row in rows if row.get("id") == candidate_id]
+    ok(rec, len(matched) == 1,
+       f"prepared candidate {candidate_id} appears in real recommendation results")
+    recommended_id = matched[0]["id"]
+    ok(rec, recommended_id == candidate_id,
+       "invitee picked from recommendation is the prepared candidate")
+    ok(rec, all(k in matched[0] for k in ("scores", "contributions", "reasons", "risks")),
+       "recommendation row carries real scores/contributions/reasons")
+
+    # 12. leader invites the candidate taken from the recommendation response
     invited = call("POST", f"/teams/{team_id}/invitations", token=leader_token,
-                   data={"invitee_id": candidate_id, "message": "冒烟邀请"},
-                   expect=201, label="invite candidate")
+                   data={"invitee_id": recommended_id, "message": "冒烟邀请（来自推荐结果）"},
+                   expect=201, label="invite recommended candidate")
     invitation_id = invited.body["id"]
 
     inbox = call("GET", "/invitations", token=candidate_token, expect=200, label="invitation inbox")
@@ -192,7 +208,15 @@ def main() -> int:
     call("POST", f"/invitations/{invitation_id}/transition", token=candidate_token,
          data={"action": "accept"}, expect=200, label="candidate accepts invitation")
 
-    # 12. admin CAN read analytics + audit logs
+    # 13. re-read team members: the recommended candidate actually JOINED the target team
+    matrix = call("GET", f"/teams/{team_id}/capability-matrix", token=leader_token,
+                  expect=200, label="team matrix after accept")
+    member_ids = [m.get("id") for m in matrix.body["members"]] if isinstance(matrix.body, dict) and isinstance(
+        matrix.body.get("members"), list) else []
+    ok(matrix, recommended_id in member_ids,
+       f"recommended candidate {recommended_id} is now a member of team {team_id}")
+
+    # 14. admin CAN read analytics + audit logs
     admin_login = call("POST", "/auth/login", data={
         "username": args.admin_user, "password": args.admin_password,
     }, expect=200, label="login seeded admin")
