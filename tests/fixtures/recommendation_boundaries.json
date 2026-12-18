@@ -1,0 +1,27 @@
+{
+  "members": [{"id": 1, "abilities": [50, 50, 0, 0, 0]}],
+  "candidates": [
+    {"id": 104, "display_name": "同分乙", "abilities": [100, 100, 0, 0, 0], "skills": ["Python"], "availability": [{"day": 1, "start": "18:00", "end": "20:00"}], "goal": "学习", "experience": ["课程"]},
+    {"id": 102, "display_name": "资料缺失"},
+    {"id": 101, "display_name": "无共同空闲", "abilities": [100, 50, 0, 0, 0], "skills": ["Python"], "availability": [{"day": 2, "start": "18:00", "end": "20:00"}], "goal": "学习", "experience": ["课程"]},
+    {"id": 103, "display_name": "同分甲", "abilities": [100, 100, 0, 0, 0], "skills": ["Python"], "availability": [{"day": 1, "start": "18:00", "end": "20:00"}], "goal": "学习", "experience": ["课程"]}
+  ],
+  "request": {
+    "required": [100, 100, 0, 0, 0],
+    "required_skills": ["Python"],
+    "availability": [{"day": 1, "start": "18:00", "end": "20:00"}],
+    "goal": "学习",
+    "experience": ["课程"]
+  },
+  "expected": {
+    "weight_version": "baseline-v1",
+    "weights": {"complement": 0.35, "skill": 0.25, "time": 0.2, "goal": 0.1, "experience": 0.1},
+    "order": [103, 104, 101, 102],
+    "candidates": {
+      "101": {"score": 62.5, "scores": {"complement": 50.0, "skill": 100.0, "time": 0.0, "goal": 100.0, "experience": 100.0}, "contributions": {"complement": 17.5, "skill": 25.0, "time": 0.0, "goal": 10.0, "experience": 10.0}, "risks": ["可用时间无交集"], "explanations": ["能力互补贡献 17.50 分", "技能命中 1/1 项，贡献 25.00 分", "合作目标一致，贡献 10.00 分", "经历类别匹配，贡献 10.00 分"]},
+      "102": {"score": 0.0, "scores": {"complement": 0.0, "skill": 0.0, "time": 0.0, "goal": 0.0, "experience": 0.0}, "contributions": {"complement": 0.0, "skill": 0.0, "time": 0.0, "goal": 0.0, "experience": 0.0}, "risks": ["未补齐当前能力缺口", "时间信息不足", "技能信息缺失"], "explanations": []},
+      "103": {"score": 100.0, "scores": {"complement": 100.0, "skill": 100.0, "time": 100.0, "goal": 100.0, "experience": 100.0}, "contributions": {"complement": 35.0, "skill": 25.0, "time": 20.0, "goal": 10.0, "experience": 10.0}, "risks": [], "explanations": ["能力互补贡献 35.00 分", "技能命中 1/1 项，贡献 25.00 分", "协作时间覆盖 100.00%，贡献 20.00 分", "合作目标一致，贡献 10.00 分", "经历类别匹配，贡献 10.00 分"]},
+      "104": {"score": 100.0, "scores": {"complement": 100.0, "skill": 100.0, "time": 100.0, "goal": 100.0, "experience": 100.0}, "contributions": {"complement": 35.0, "skill": 25.0, "time": 20.0, "goal": 10.0, "experience": 10.0}, "risks": [], "explanations": ["能力互补贡献 35.00 分", "技能命中 1/1 项，贡献 25.00 分", "协作时间覆盖 100.00%，贡献 20.00 分", "合作目标一致，贡献 10.00 分", "经历类别匹配，贡献 10.00 分"]}
+    }
+  }
+}
