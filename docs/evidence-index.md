@@ -7,6 +7,7 @@
 | API 契约 | `docs/api.md`、`docs/frontend-api-contract.md` | 已完成 |
 | 自动化测试与覆盖率 | `core/tests/`、`tests/`、`docs/coverage.md` | CI 门禁通过 |
 | E2E 答辩链路 | `frontend/e2e-real/defense-chain.spec.js`、`docs/e2e-defense-chain.md` | CI 通过 |
+| 干净环境启动 | `docs/windows-clean-start.md`、`scripts/smoke_clean_start.py`、`docs/clean-start-verification.md` | 本机冒烟全通过（Issue #56） |
 | 性能回归 | `core/tests/test_api_scale_regression.py`、`docs/performance-report.md` | 已完成 |
 | 演示数据 | `python manage.py seed_recommendation_demo` | 可重复、无固定密码 |
 | 演示脚本 | `docs/demo-script.md` | v1.0.0 已更新 |
