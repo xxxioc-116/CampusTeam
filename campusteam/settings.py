@@ -58,6 +58,9 @@ DATABASES = {
         "NAME": os.environ.get("DB_NAME", str(BASE_DIR / "db.sqlite3")),
     }
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3" and os.environ.get("SQLITE_TEST_DB_NAME"):
+    DATABASES["default"]["TEST"] = {"NAME": os.environ["SQLITE_TEST_DB_NAME"]}
+
 if DATABASES["default"]["ENGINE"] != "django.db.backends.sqlite3":
     DATABASES["default"].update({
         "USER": os.environ.get("DB_USER", ""),
