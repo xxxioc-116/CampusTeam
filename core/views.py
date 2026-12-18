@@ -3,6 +3,7 @@ from django.db.models import Q
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action, api_view, permission_classes
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
@@ -160,8 +161,6 @@ class InvitationTransitionView(generics.GenericAPIView):
                 pk=pk,
             )
             if instance.invitee_id != request.user.id and instance.inviter_id != request.user.id:
-                from rest_framework.exceptions import PermissionDenied
-
                 raise PermissionDenied("无权处理该邀请")
             serializer = self.get_serializer(
                 data=request.data,
@@ -170,12 +169,8 @@ class InvitationTransitionView(generics.GenericAPIView):
             serializer.is_valid(raise_exception=True)
             action = serializer.validated_data["action"]
             if action == "withdraw" and instance.inviter_id != request.user.id:
-                from rest_framework.exceptions import PermissionDenied
-
                 raise PermissionDenied("仅邀请人可以撤回")
             if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
-                from rest_framework.exceptions import PermissionDenied
-
                 raise PermissionDenied("仅被邀请人可以处理邀请")
             target_status = {
                 "accept": RequestStatus.ACCEPTED,

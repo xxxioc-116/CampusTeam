@@ -125,7 +125,7 @@ async function transition(invitation, action, retry = false) {
 
 function retryTransition(invitation) {
   const action = uncertainAction.value[invitation.id];
-  if (action) transition(invitation, action, true);
+  if (action) void transition(invitation, action, true);
 }
 
 onMounted(load);
