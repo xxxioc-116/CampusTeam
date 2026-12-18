@@ -9,6 +9,7 @@ const invitations = ref([]),
   loading = ref(true),
   error = ref(""),
   acting = ref(new Set()),
+  uncertain = ref(new Set()),
   actionError = ref({});
 
 const statusText = {
@@ -24,15 +25,39 @@ async function load() {
   try {
     const data = await api("/invitations");
     invitations.value = Array.isArray(data) ? data : data.results || [];
+    if (invitations.value.some((item) => item.status === "accepted")) {
+      const profile = await api("/profiles/me");
+      auth.user = profile.user;
+    }
+    uncertain.value = new Set();
+    actionError.value = {};
+    return true;
   } catch (e) {
     error.value = e.message;
+    return false;
   } finally {
     loading.value = false;
   }
 }
 
+async function reconcile(invitation) {
+  const restored = await load();
+  if (!restored) return;
+  const current = invitations.value.find((item) => item.id === invitation.id);
+  if (current?.status === "pending") {
+    actionError.value = {
+      ...actionError.value,
+      [invitation.id]: "服务端尚未处理该邀请，可以重新操作。",
+    };
+  }
+}
+
 async function transition(invitation, action) {
-  if (invitation.status !== "pending" || acting.value.has(invitation.id))
+  if (
+    invitation.status !== "pending" ||
+    acting.value.has(invitation.id) ||
+    uncertain.value.has(invitation.id)
+  )
     return;
   acting.value = new Set(acting.value).add(invitation.id);
   actionError.value = { ...actionError.value, [invitation.id]: "" };
@@ -48,9 +73,15 @@ async function transition(invitation, action) {
     }
     ElMessage.success(action === "accept" ? "已加入团队" : "已拒绝邀请");
   } catch (e) {
+    if (e.status === 0) {
+      uncertain.value = new Set(uncertain.value).add(invitation.id);
+    }
     actionError.value = {
       ...actionError.value,
-      [invitation.id]: e.message,
+      [invitation.id]:
+        e.status === 0
+          ? "网络中断，服务端可能已处理。恢复网络后请重新加载状态。"
+          : e.message,
     };
     if (e.status === 409) await load();
   } finally {
@@ -91,16 +122,23 @@ onMounted(load);
           <p v-if="actionError[invitation.id]" role="alert" class="error">
             {{ actionError[invitation.id] }}
           </p>
+          <el-button
+            v-if="uncertain.has(invitation.id)"
+            @click="reconcile(invitation)"
+            >重新加载状态</el-button
+          >
         </div>
         <div v-if="invitation.status === 'pending'" class="invitation-actions">
           <el-button
             :loading="acting.has(invitation.id)"
+            :disabled="uncertain.has(invitation.id)"
             @click="transition(invitation, 'reject')"
             >拒绝</el-button
           >
           <el-button
             type="primary"
             :loading="acting.has(invitation.id)"
+            :disabled="uncertain.has(invitation.id)"
             @click="transition(invitation, 'accept')"
             >接受并加入</el-button
           >

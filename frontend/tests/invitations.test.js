@@ -121,13 +121,57 @@ describe("邀请收件箱 #45", () => {
       .mockRejectedValueOnce(
         Object.assign(new Error("邀请已处理，请勿重复操作"), { status: 409 }),
       )
-      .mockResolvedValueOnce([{ ...pending, status: "accepted" }]);
+      .mockResolvedValueOnce([{ ...pending, status: "accepted" }])
+      .mockResolvedValueOnce({
+        user: { id: 7, display_name: "林同学", team_id: 2 },
+      });
     const wrapper = screen();
     await flushPromises();
     await click(wrapper, "接受并加入");
     await flushPromises();
-    expect(api).toHaveBeenLastCalledWith("/invitations");
+    expect(api).toHaveBeenNthCalledWith(3, "/invitations");
+    expect(api).toHaveBeenNthCalledWith(4, "/profiles/me");
     expect(wrapper.text()).toContain("已接受");
     expect(wrapper.text()).toContain("不能重复操作");
+    expect(auth.user.team_id).toBe(2);
+  });
+
+  it("响应丢失后锁定重复操作，恢复网络可同步邀请与团队入口 #54", async () => {
+    api
+      .mockResolvedValueOnce([{ ...pending }])
+      .mockRejectedValueOnce(
+        Object.assign(new Error("网络连接失败，请检查网络或后端是否启动"), {
+          status: 0,
+        }),
+      )
+      .mockResolvedValueOnce([{ ...pending, status: "accepted" }])
+      .mockResolvedValueOnce({
+        user: { id: 7, display_name: "林同学", team_id: 2 },
+      });
+    const wrapper = screen();
+    await flushPromises();
+
+    await click(wrapper, "接受并加入");
+    await flushPromises();
+    expect(wrapper.text()).toContain("服务端可能已处理");
+    expect(
+      wrapper
+        .findAll("button")
+        .find((item) => item.text().includes("接受并加入"))
+        .attributes("disabled"),
+    ).toBeDefined();
+
+    await click(wrapper, "接受并加入");
+    expect(
+      api.mock.calls.filter(([path]) => path.includes("/transition")),
+    ).toHaveLength(1);
+
+    await click(wrapper, "重新加载状态");
+    await flushPromises();
+    expect(api).toHaveBeenNthCalledWith(3, "/invitations");
+    expect(api).toHaveBeenNthCalledWith(4, "/profiles/me");
+    expect(wrapper.text()).toContain("已接受");
+    expect(wrapper.text()).toContain("不能重复操作");
+    expect(auth.user.team_id).toBe(2);
   });
 });
