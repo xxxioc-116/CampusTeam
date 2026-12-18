@@ -1,7 +1,7 @@
 from time import sleep
 
 from django.db import OperationalError, connection, transaction
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
@@ -230,11 +230,25 @@ class InvitationTransitionView(generics.GenericAPIView):
     @staticmethod
     def _transition(request, pk, action, target_status, ownership):
         with transaction.atomic():
+            if action == "accept":
+                # Applications and invitations must acquire the same project
+                # write lock before checking capacity. This preserves the
+                # last-slot guarantee added by the team-capacity workflow,
+                # while the invitation CAS below still owns idempotency.
+                project_id = (
+                    Invitation.objects.filter(pk=pk)
+                    .values_list("team__project_id", flat=True)
+                    .first()
+                )
+                if project_id is not None:
+                    Project.objects.filter(pk=project_id).update(
+                        max_members=F("max_members")
+                    )
             # Perform the state claim as the first database operation.  Unlike
-            # select_for_update(), this conditional UPDATE is effective on the
-            # default SQLite database as well as PostgreSQL: only one request
-            # can change a pending invitation, and only that request may emit
-            # membership and audit side effects.
+            # select_for_update(), this conditional UPDATE is effective on
+            # SQLite as well as PostgreSQL: only one request can change a
+            # pending invitation, and only that request may emit membership
+            # and audit side effects.
             updated = Invitation.objects.filter(
                 pk=pk,
                 status=RequestStatus.PENDING,
