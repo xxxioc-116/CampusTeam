@@ -11,6 +11,7 @@ const invitations = ref([]),
   profileError = ref(""),
   acting = ref(new Set()),
   uncertain = ref(new Set()),
+  uncertainAction = ref({}),
   actionError = ref({});
 
 const statusText = {
@@ -44,6 +45,11 @@ async function load() {
       [...uncertain.value].filter((id) => pendingIds.has(id)),
     );
     const uncertainIds = new Set([...uncertain.value].map(String));
+    uncertainAction.value = Object.fromEntries(
+      Object.entries(uncertainAction.value).filter(([id]) =>
+        uncertainIds.has(id),
+      ),
+    );
     actionError.value = Object.fromEntries(
       Object.entries(actionError.value).filter(([id]) => uncertainIds.has(id)),
     );
@@ -68,11 +74,11 @@ async function reconcile(invitation) {
   }
 }
 
-async function transition(invitation, action) {
+async function transition(invitation, action, retry = false) {
   if (
     invitation.status !== "pending" ||
     acting.value.has(invitation.id) ||
-    uncertain.value.has(invitation.id)
+    (uncertain.value.has(invitation.id) && !retry)
   )
     return;
   acting.value = new Set(acting.value).add(invitation.id);
@@ -83,6 +89,12 @@ async function transition(invitation, action) {
       body: { action },
     });
     Object.assign(invitation, updated);
+    const nextUncertain = new Set(uncertain.value);
+    nextUncertain.delete(invitation.id);
+    uncertain.value = nextUncertain;
+    const nextActions = { ...uncertainAction.value };
+    delete nextActions[invitation.id];
+    uncertainAction.value = nextActions;
     if (action === "accept") {
       const profile = await api("/profiles/me");
       auth.user = profile.user;
@@ -91,6 +103,10 @@ async function transition(invitation, action) {
   } catch (e) {
     if (e.status === 0) {
       uncertain.value = new Set(uncertain.value).add(invitation.id);
+      uncertainAction.value = {
+        ...uncertainAction.value,
+        [invitation.id]: action,
+      };
     }
     actionError.value = {
       ...actionError.value,
@@ -105,6 +121,11 @@ async function transition(invitation, action) {
     next.delete(invitation.id);
     acting.value = next;
   }
+}
+
+function retryTransition(invitation) {
+  const action = uncertainAction.value[invitation.id];
+  if (action) transition(invitation, action, true);
 }
 
 onMounted(load);
@@ -143,6 +164,14 @@ onMounted(load);
             v-if="uncertain.has(invitation.id)"
             @click="reconcile(invitation)"
             >重新加载状态</el-button
+          >
+          <el-button
+            v-if="
+              uncertain.has(invitation.id) && uncertainAction[invitation.id]
+            "
+            :loading="acting.has(invitation.id)"
+            @click="retryTransition(invitation)"
+            >重试原操作</el-button
           >
         </div>
         <div v-if="invitation.status === 'pending'" class="invitation-actions">

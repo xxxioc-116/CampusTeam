@@ -86,7 +86,10 @@ class StatusTransitionSerializer(serializers.Serializer):
 
     def validate(self, attrs):
         instance = self.context["instance"]
-        if instance.status != RequestStatus.PENDING:
+        if (
+            instance.status != RequestStatus.PENDING
+            and not self.context.get("allow_processed", False)
+        ):
             raise serializers.ValidationError("仅待处理记录可以变更状态")
         return attrs
 

@@ -40,8 +40,9 @@
 - `POST /teams/{id}/invitations`，请求体含 `invitee_id`。
 - `GET /invitations` 返回本人收到的邀请，包含团队名称、邀请人、留言、状态和时间，按创建时间倒序。
 - `POST /invitations/{id}/transition`，请求体 `action=accept|reject|withdraw`。
-- 同一项目/团队只允许一条待处理记录；已处理记录不能重复操作；接受时校验团队容量。
-- 已处理邀请再次操作返回 409 `invitation_already_processed`；非邀请相关用户返回 403。
+- 同一项目/团队只允许一条待处理记录；接受时校验团队容量。
+- 邀请状态变更支持安全重试：已完成的同一 `action` 再次提交返回当前邀请和 200，不重复写入成员或审计记录；改用其他 `action` 返回 409 `invitation_already_processed`。
+- 状态变更使用数据库行锁串行处理并发请求；非邀请相关用户返回 403。
 
 ### 统一错误
 

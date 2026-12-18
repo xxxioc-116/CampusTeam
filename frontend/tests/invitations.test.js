@@ -206,6 +206,39 @@ describe("邀请收件箱 #45", () => {
     ).toHaveLength(1);
   });
 
+  it("首次 POST 未送达时可安全重试原操作并完成接受 #54", async () => {
+    api
+      .mockResolvedValueOnce([{ ...pending }])
+      .mockRejectedValueOnce(
+        Object.assign(new Error("网络连接失败，请检查网络或后端是否启动"), {
+          status: 0,
+        }),
+      )
+      .mockResolvedValueOnce([{ ...pending }])
+      .mockResolvedValueOnce({ ...pending, status: "accepted" })
+      .mockResolvedValueOnce({
+        user: { id: 7, display_name: "林同学", team_id: 2 },
+      });
+    const wrapper = screen();
+    await flushPromises();
+
+    await click(wrapper, "接受并加入");
+    await flushPromises();
+    await click(wrapper, "重新加载状态");
+    await flushPromises();
+    await click(wrapper, "重试原操作");
+    await flushPromises();
+
+    const transitions = api.mock.calls.filter(([path]) =>
+      path.includes("/transition"),
+    );
+    expect(transitions).toHaveLength(2);
+    expect(transitions[0]).toEqual(transitions[1]);
+    expect(wrapper.text()).toContain("已接受");
+    expect(wrapper.text()).toContain("不能重复操作");
+    expect(auth.user.team_id).toBe(2);
+  });
+
   it("资料刷新失败时继续展示已加载的邀请列表 #54", async () => {
     api
       .mockResolvedValueOnce([{ ...pending, status: "accepted" }])

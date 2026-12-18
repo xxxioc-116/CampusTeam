@@ -48,15 +48,20 @@ class InvitationInboxApiTests(TestCase):
         self.auth(self.outsider)
         self.assertEqual(self.client.get("/api/v1/invitations").data, [])
 
-    def test_invitee_accepts_and_repeat_returns_conflict(self):
+    def test_invitee_accepts_and_same_action_is_idempotent(self):
         self.auth(self.invitee)
         path = f"/api/v1/invitations/{self.invitation.id}/transition"
         accepted = self.client.post(path, {"action": "accept"}, format="json")
         self.assertEqual(accepted.status_code, 200)
         self.assertTrue(TeamMember.objects.filter(team=self.team, user=self.invitee).exists())
         repeated = self.client.post(path, {"action": "accept"}, format="json")
-        self.assertEqual(repeated.status_code, 409)
-        self.assertEqual(repeated.data["code"], "invitation_already_processed")
+        self.assertEqual(repeated.status_code, 200)
+        self.assertEqual(repeated.data["status"], "accepted")
+        self.assertEqual(TeamMember.objects.filter(team=self.team, user=self.invitee).count(), 1)
+
+        conflicting = self.client.post(path, {"action": "reject"}, format="json")
+        self.assertEqual(conflicting.status_code, 409)
+        self.assertEqual(conflicting.data["code"], "invitation_already_processed")
 
     def test_unrelated_user_cannot_transition_invitation(self):
         self.auth(self.outsider)

@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Q
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
@@ -151,16 +152,49 @@ class InvitationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
 
     def post(self, request, pk):
-        instance = generics.get_object_or_404(Invitation.objects.select_related("team", "team__project", "invitee", "inviter"), pk=pk)
-        if instance.invitee_id != request.user.id and instance.inviter_id != request.user.id:
-            from rest_framework.exceptions import PermissionDenied
-            raise PermissionDenied("无权处理该邀请")
-        if instance.status != RequestStatus.PENDING:
-            return Response({"code": "invitation_already_processed", "message": "邀请已处理，请勿重复操作", "details": {}}, status=409)
-        serializer = self.get_serializer(data=request.data, context={"instance": instance})
-        serializer.is_valid(raise_exception=True)
-        transition_request(instance, serializer.validated_data["action"], request.user)
-        return Response(InvitationSerializer(instance).data)
+        with transaction.atomic():
+            instance = generics.get_object_or_404(
+                Invitation.objects.select_for_update().select_related(
+                    "team", "team__project", "invitee", "inviter"
+                ),
+                pk=pk,
+            )
+            if instance.invitee_id != request.user.id and instance.inviter_id != request.user.id:
+                from rest_framework.exceptions import PermissionDenied
+
+                raise PermissionDenied("无权处理该邀请")
+            serializer = self.get_serializer(
+                data=request.data,
+                context={"instance": instance, "allow_processed": True},
+            )
+            serializer.is_valid(raise_exception=True)
+            action = serializer.validated_data["action"]
+            if action == "withdraw" and instance.inviter_id != request.user.id:
+                from rest_framework.exceptions import PermissionDenied
+
+                raise PermissionDenied("仅邀请人可以撤回")
+            if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
+                from rest_framework.exceptions import PermissionDenied
+
+                raise PermissionDenied("仅被邀请人可以处理邀请")
+            target_status = {
+                "accept": RequestStatus.ACCEPTED,
+                "reject": RequestStatus.REJECTED,
+                "withdraw": RequestStatus.WITHDRAWN,
+            }[action]
+            if instance.status != RequestStatus.PENDING:
+                if instance.status == target_status:
+                    return Response(InvitationSerializer(instance).data)
+                return Response(
+                    {
+                        "code": "invitation_already_processed",
+                        "message": "邀请已由其他操作处理",
+                        "details": {},
+                    },
+                    status=409,
+                )
+            transition_request(instance, action, request.user)
+            return Response(InvitationSerializer(instance).data)
 
 
 class AuditLogView(generics.ListAPIView):
