@@ -8,7 +8,7 @@
 
 ### Fixed
 
-- Make invitation transitions safe to retry after an interrupted response, while preserving conflicts between different actions and keeping the inbox recoverable (#54).
+- Make invitation transitions safe to retry after an interrupted response, using an atomic pending-state claim to prevent duplicate membership and audit side effects under the default SQLite database and preserving conflicts between different actions (#54).
 
 ## 1.0.0 - 2026-10-31
 

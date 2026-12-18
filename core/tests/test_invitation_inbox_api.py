@@ -1,8 +1,12 @@
-from django.test import TestCase
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+
+from django.db import close_old_connections
+from django.test import TestCase, TransactionTestCase
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
-from core.models import Invitation, Project, Team, TeamMember, User
+from core.models import AuditLog, Invitation, Project, Team, TeamMember, User
 
 
 class InvitationInboxApiTests(TestCase):
@@ -58,10 +62,37 @@ class InvitationInboxApiTests(TestCase):
         self.assertEqual(repeated.status_code, 200)
         self.assertEqual(repeated.data["status"], "accepted")
         self.assertEqual(TeamMember.objects.filter(team=self.team, user=self.invitee).count(), 1)
+        self.assertEqual(
+            AuditLog.objects.filter(
+                action="invitation.accept",
+                target_type="Invitation",
+                target_id=str(self.invitation.id),
+            ).count(),
+            1,
+        )
 
         conflicting = self.client.post(path, {"action": "reject"}, format="json")
         self.assertEqual(conflicting.status_code, 409)
         self.assertEqual(conflicting.data["code"], "invitation_already_processed")
+
+    def test_only_pending_compare_and_swap_can_create_side_effects(self):
+        self.auth(self.invitee)
+        path = f"/api/v1/invitations/{self.invitation.id}/transition"
+
+        first = self.client.post(path, {"action": "accept"}, format="json")
+        retry = self.client.post(path, {"action": "accept"}, format="json")
+
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(retry.status_code, 200)
+        self.assertEqual(TeamMember.objects.filter(team=self.team, user=self.invitee).count(), 1)
+        self.assertEqual(
+            AuditLog.objects.filter(
+                action="invitation.accept",
+                target_type="Invitation",
+                target_id=str(self.invitation.id),
+            ).count(),
+            1,
+        )
 
     def test_unrelated_user_cannot_transition_invitation(self):
         self.auth(self.outsider)
@@ -71,3 +102,52 @@ class InvitationInboxApiTests(TestCase):
             format="json",
         )
         self.assertEqual(response.status_code, 403)
+
+
+class InvitationTransitionConcurrencyTests(TransactionTestCase):
+    reset_sequences = True
+
+    def setUp(self):
+        self.leader = User.objects.create_user(username="concurrent-leader", role=User.Role.LEADER)
+        self.invitee = User.objects.create_user(username="concurrent-invitee")
+        project = Project.objects.create(
+            owner=self.leader,
+            title="并发邀请测试",
+            description="测试",
+            project_type=Project.Type.COURSE,
+        )
+        self.team = Team.objects.create(project=project, leader=self.leader)
+        TeamMember.objects.create(team=self.team, user=self.leader)
+        self.invitation = Invitation.objects.create(
+            team=self.team,
+            inviter=self.leader,
+            invitee=self.invitee,
+        )
+        self.token = Token.objects.create(user=self.invitee)
+
+    def test_concurrent_same_action_writes_membership_and_audit_once(self):
+        barrier = Barrier(2)
+        path = f"/api/v1/invitations/{self.invitation.id}/transition"
+
+        def accept_invitation():
+            close_old_connections()
+            client = APIClient()
+            client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
+            barrier.wait()
+            response = client.post(path, {"action": "accept"}, format="json")
+            close_old_connections()
+            return response.status_code
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            statuses = list(executor.map(lambda _index: accept_invitation(), range(2)))
+
+        self.assertEqual(statuses, [200, 200])
+        self.assertEqual(TeamMember.objects.filter(team=self.team, user=self.invitee).count(), 1)
+        self.assertEqual(
+            AuditLog.objects.filter(
+                action="invitation.accept",
+                target_type="Invitation",
+                target_id=str(self.invitation.id),
+            ).count(),
+            1,
+        )

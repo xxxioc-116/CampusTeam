@@ -1,9 +1,10 @@
 from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action, api_view, permission_classes
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
@@ -153,31 +154,47 @@ class InvitationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
 
     def post(self, request, pk):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        action = serializer.validated_data["action"]
+        target_status = {
+            "accept": RequestStatus.ACCEPTED,
+            "reject": RequestStatus.REJECTED,
+            "withdraw": RequestStatus.WITHDRAWN,
+        }[action]
+        ownership = (
+            {"inviter_id": request.user.id}
+            if action == "withdraw"
+            else {"invitee_id": request.user.id}
+        )
+
         with transaction.atomic():
+            # Perform the state claim as the first database operation.  Unlike
+            # select_for_update(), this conditional UPDATE is effective on the
+            # default SQLite database as well as PostgreSQL: only one request
+            # can change a pending invitation, and only that request may emit
+            # membership and audit side effects.
+            updated = Invitation.objects.filter(
+                pk=pk,
+                status=RequestStatus.PENDING,
+                **ownership,
+            ).update(
+                status=target_status,
+                updated_at=timezone.now(),
+            )
             instance = generics.get_object_or_404(
-                Invitation.objects.select_for_update().select_related(
+                Invitation.objects.select_related(
                     "team", "team__project", "invitee", "inviter"
                 ),
                 pk=pk,
             )
-            if instance.invitee_id != request.user.id and instance.inviter_id != request.user.id:
-                raise PermissionDenied("无权处理该邀请")
-            serializer = self.get_serializer(
-                data=request.data,
-                context={"instance": instance, "allow_processed": True},
-            )
-            serializer.is_valid(raise_exception=True)
-            action = serializer.validated_data["action"]
+
             if action == "withdraw" and instance.inviter_id != request.user.id:
                 raise PermissionDenied("仅邀请人可以撤回")
             if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
                 raise PermissionDenied("仅被邀请人可以处理邀请")
-            target_status = {
-                "accept": RequestStatus.ACCEPTED,
-                "reject": RequestStatus.REJECTED,
-                "withdraw": RequestStatus.WITHDRAWN,
-            }[action]
-            if instance.status != RequestStatus.PENDING:
+
+            if not updated:
                 if instance.status == target_status:
                     return Response(InvitationSerializer(instance).data)
                 return Response(
@@ -188,7 +205,12 @@ class InvitationTransitionView(generics.GenericAPIView):
                     },
                     status=409,
                 )
-            transition_request(instance, action, request.user)
+
+            if action == "accept":
+                if instance.team.members.count() >= instance.team.project.max_members:
+                    raise ValidationError("团队人数已满")
+                TeamMember.objects.get_or_create(team=instance.team, user=instance.invitee)
+            audit(request.user, f"invitation.{action}", instance, status=instance.status)
             return Response(InvitationSerializer(instance).data)
 
 
