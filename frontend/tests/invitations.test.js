@@ -174,4 +174,52 @@ describe("邀请收件箱 #45", () => {
     expect(wrapper.text()).toContain("不能重复操作");
     expect(auth.user.team_id).toBe(2);
   });
+
+  it("响应丢失后查询仍为 pending 时保持锁定，避免重复提交 #54", async () => {
+    api
+      .mockResolvedValueOnce([{ ...pending }])
+      .mockRejectedValueOnce(
+        Object.assign(new Error("网络连接失败，请检查网络或后端是否启动"), {
+          status: 0,
+        }),
+      )
+      .mockResolvedValueOnce([{ ...pending }]);
+    const wrapper = screen();
+    await flushPromises();
+
+    await click(wrapper, "接受并加入");
+    await flushPromises();
+    await click(wrapper, "重新加载状态");
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("服务端状态仍待确认");
+    expect(
+      wrapper
+        .findAll("button")
+        .find((item) => item.text().includes("接受并加入"))
+        .attributes("disabled"),
+    ).toBeDefined();
+
+    await click(wrapper, "接受并加入");
+    expect(
+      api.mock.calls.filter(([path]) => path.includes("/transition")),
+    ).toHaveLength(1);
+  });
+
+  it("资料刷新失败时继续展示已加载的邀请列表 #54", async () => {
+    api
+      .mockResolvedValueOnce([{ ...pending, status: "accepted" }])
+      .mockRejectedValueOnce(
+        Object.assign(new Error("个人资料暂时不可用"), { status: 503 }),
+      );
+    const wrapper = screen();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("智能学习计划助手");
+    expect(wrapper.text()).toContain("已接受");
+    expect(wrapper.text()).toContain(
+      "邀请列表已加载，但个人资料同步失败：个人资料暂时不可用",
+    );
+    expect(wrapper.text()).not.toContain("重新加载");
+  });
 });

@@ -8,6 +8,7 @@ import AsyncState from "../components/AsyncState.vue";
 const invitations = ref([]),
   loading = ref(true),
   error = ref(""),
+  profileError = ref(""),
   acting = ref(new Set()),
   uncertain = ref(new Set()),
   actionError = ref({});
@@ -22,15 +23,30 @@ const statusText = {
 async function load() {
   loading.value = true;
   error.value = "";
+  profileError.value = "";
   try {
     const data = await api("/invitations");
     invitations.value = Array.isArray(data) ? data : data.results || [];
     if (invitations.value.some((item) => item.status === "accepted")) {
-      const profile = await api("/profiles/me");
-      auth.user = profile.user;
+      try {
+        const profile = await api("/profiles/me");
+        auth.user = profile.user;
+      } catch (e) {
+        profileError.value = `邀请列表已加载，但个人资料同步失败：${e.message}`;
+      }
     }
-    uncertain.value = new Set();
-    actionError.value = {};
+    const pendingIds = new Set(
+      invitations.value
+        .filter((item) => item.status === "pending")
+        .map((item) => item.id),
+    );
+    uncertain.value = new Set(
+      [...uncertain.value].filter((id) => pendingIds.has(id)),
+    );
+    const uncertainIds = new Set([...uncertain.value].map(String));
+    actionError.value = Object.fromEntries(
+      Object.entries(actionError.value).filter(([id]) => uncertainIds.has(id)),
+    );
     return true;
   } catch (e) {
     error.value = e.message;
@@ -47,7 +63,7 @@ async function reconcile(invitation) {
   if (current?.status === "pending") {
     actionError.value = {
       ...actionError.value,
-      [invitation.id]: "服务端尚未处理该邀请，可以重新操作。",
+      [invitation.id]: "服务端状态仍待确认，请勿重复操作，请稍后重新加载状态。",
     };
   }
 }
@@ -100,6 +116,7 @@ onMounted(load);
     <h1>收到的邀请</h1>
     <p>查看团队邀请，并完成接受或拒绝。</p>
   </div>
+  <p v-if="profileError" role="alert" class="error">{{ profileError }}</p>
   <AsyncState :loading="loading" :error="error" @retry="load">
     <el-empty v-if="!invitations.length" description="暂时没有收到团队邀请" />
     <section v-else class="invitation-list" aria-label="收到的邀请列表">
