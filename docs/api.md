@@ -42,7 +42,7 @@
 - `POST /invitations/{id}/transition`，请求体 `action=accept|reject|withdraw`。
 - 同一项目/团队只允许一条待处理记录；接受时校验团队容量。
 - 邀请状态变更支持安全重试：已完成的同一 `action` 再次提交返回当前邀请和 200，不重复写入成员或审计记录；改用其他 `action` 返回 409 `invitation_already_processed`。
-- 状态变更以 `status=pending` 为条件执行数据库原子更新；该 compare-and-swap 规则在默认 SQLite 与目标数据库上均只允许一个请求取得变更权。只有成功变更状态的请求可以写入成员和审计记录；非邀请相关用户返回 403。
+- 状态变更以 `status=pending` 为条件执行数据库原子更新；该 compare-and-swap 规则在默认 SQLite 与目标数据库上均只允许一个请求取得变更权。SQLite 的短暂写锁冲突使用有上限的退避重试，只有成功变更状态的请求可以写入成员和审计记录；非邀请相关用户返回 403。
 
 ### 统一错误
 

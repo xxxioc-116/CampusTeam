@@ -1,4 +1,6 @@
-from django.db import transaction
+from time import sleep
+
+from django.db import OperationalError, connection, transaction
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import generics, status, viewsets
@@ -152,6 +154,7 @@ class ReceivedInvitationListView(generics.ListAPIView):
 
 class InvitationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
+    sqlite_lock_retries = 5
 
     def post(self, request, pk):
         serializer = self.get_serializer(data=request.data)
@@ -168,6 +171,17 @@ class InvitationTransitionView(generics.GenericAPIView):
             else {"invitee_id": request.user.id}
         )
 
+        for attempt in range(self.sqlite_lock_retries):
+            try:
+                return self._transition(request, pk, action, target_status, ownership)
+            except OperationalError as exc:
+                is_sqlite_lock = connection.vendor == "sqlite" and "locked" in str(exc).lower()
+                if not is_sqlite_lock or attempt == self.sqlite_lock_retries - 1:
+                    raise
+                sleep(0.01 * (2**attempt))
+
+    @staticmethod
+    def _transition(request, pk, action, target_status, ownership):
         with transaction.atomic():
             # Perform the state claim as the first database operation.  Unlike
             # select_for_update(), this conditional UPDATE is effective on the
