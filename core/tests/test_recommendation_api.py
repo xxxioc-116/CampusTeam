@@ -172,3 +172,21 @@ class RecommendationApiTests(TestCase):
             invalid = self.client.patch(path, {"weights": value}, format="json")
             self.assertEqual(invalid.status_code, 400)
         self.assertEqual(self.get("recommendations").data["weights"], config)
+
+    def test_missing_profile_and_no_shared_time_return_explained_results(self):
+        RecommendationRequirement.objects.filter(team=self.team).update(
+            availability=[dict(day=1, start="18:00", end="20:00")]
+        )
+        self.candidate.recommendation_profile.availability = [dict(day=2, start="18:00", end="20:00")]
+        self.candidate.recommendation_profile.save(update_fields=["availability"])
+        missing = User.objects.create_user(username="missing-profile")
+
+        response = self.get("recommendations")
+
+        self.assertEqual(response.status_code, 200)
+        rows = {row["id"]: row for row in response.data["results"]}
+        self.assertIn("可用时间无交集", rows[self.candidate.id]["risks"])
+        self.assertEqual(rows[self.candidate.id]["scores"]["time"], 0)
+        self.assertIn("时间信息不足", rows[missing.id]["risks"])
+        self.assertIn("技能信息缺失", rows[missing.id]["risks"])
+        self.assertEqual(rows[missing.id]["score"], 0)
