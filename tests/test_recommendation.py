@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from analytics.recommendation import Profile, aggregate, complement, recommend, slots, vector, weights
 
@@ -56,7 +58,7 @@ class RecommendationTests(unittest.TestCase):
                       goal="学习", experience=["课程"])["results"][0]
         self.assertAlmostEqual(r["score"], 100)
         self.assertAlmostEqual(sum(r["contributions"].values()), r["score"])
-        self.assertEqual(len(r["reasons"]), 9)
+        self.assertEqual(len(r["reasons"]), 10)
         self.assertEqual(r["risks"], [])
 
     def test_configurable_weights_change_ranking_and_are_traceable(self):
@@ -72,6 +74,36 @@ class RecommendationTests(unittest.TestCase):
         reordered = recommend([], [100] * 5, [complement, skill], custom_weights=dict(reversed(list(config.items()))), **kwargs)
         self.assertEqual(changed["weight_version"], reordered["weight_version"])
         self.assertIn("技能命中 1/1 项，贡献 90.00 分", changed["results"][0]["reasons"])
+
+    def test_boundary_fixture_stable_ranking_and_explanations(self):
+        fixture_path = Path(__file__).parent / "fixtures" / "recommendation_boundaries.json"
+        case = json.loads(fixture_path.read_text(encoding="utf-8"))
+        members = [Profile.parse(value) for value in case["members"]]
+        candidates = [Profile.parse(value) for value in case["candidates"]]
+        arguments = case["request"]
+
+        snapshots = []
+        for ordered in (candidates, list(reversed(candidates)), candidates[1:] + candidates[:1]):
+            result = recommend(members, arguments["required"], ordered,
+                               required_skills=arguments["required_skills"],
+                               availability=arguments["availability"], goal=arguments["goal"],
+                               experience=arguments["experience"])
+            snapshots.append(result)
+
+        self.assertTrue(all(result == snapshots[0] for result in snapshots[1:]))
+        result = snapshots[0]
+        self.assertEqual(result["weight_version"], case["expected"]["weight_version"])
+        self.assertEqual(result["weights"], case["expected"]["weights"])
+        self.assertEqual([row["id"] for row in result["results"]], case["expected"]["order"])
+        for row in result["results"]:
+            expected = case["expected"]["candidates"][str(row["id"])]
+            self.assertAlmostEqual(row["score"], expected["score"])
+            self.assertEqual(row["scores"], expected["scores"])
+            self.assertEqual(row["contributions"], expected["contributions"])
+            self.assertAlmostEqual(sum(row["contributions"].values()), row["score"])
+            self.assertEqual(row["risks"], expected["risks"])
+            for explanation in expected["explanations"]:
+                self.assertIn(explanation, row["reasons"])
 
     def test_sort_k_and_members_exclusion(self):
         candidates = [self.profile(i) for i in (3, 2, 1)]
