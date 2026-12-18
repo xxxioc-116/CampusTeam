@@ -69,3 +69,4 @@ class TeamCapacityTests(TransactionTestCase):
             [RequestStatus.ACCEPTED, RequestStatus.PENDING],
         )
         self.assertEqual(self.team.members.count(), 2)
+
