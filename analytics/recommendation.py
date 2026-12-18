@@ -136,6 +136,8 @@ def recommend(members, required, candidates, *, required_skills=(), availability
                      experience=len(wanted_experience & p.experience) / len(wanted_experience) if wanted_experience else 0.0)
         contributions = {k: v * w[k] * 100 for k, v in parts.items()}
         reasons = [f"可补齐{DIMENSIONS[i]} {v * 100:.2f} 分" for i, v in enumerate(filled) if v > 0]
+        if contributions["complement"] > 0:
+            reasons.append(f"能力互补贡献 {contributions['complement']:.2f} 分")
         detail = dict(skill=f"技能命中 {len(wanted_skills & p.skills)}/{len(wanted_skills)} 项",
                       time=f"协作时间覆盖 {parts['time'] * 100:.2f}%",
                       goal="合作目标一致", experience="经历类别匹配")
