@@ -1,12 +1,14 @@
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
+from unittest.mock import patch
 
-from django.db import close_old_connections
+from django.db import OperationalError, close_old_connections
 from django.test import TestCase, TransactionTestCase
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
-from core.models import AuditLog, Invitation, Project, Team, TeamMember, User
+from core.models import AuditLog, Invitation, Project, RequestStatus, Team, TeamMember, User
+from core.views import InvitationTransitionView
 
 
 class InvitationInboxApiTests(TestCase):
@@ -151,3 +153,46 @@ class InvitationTransitionConcurrencyTests(TransactionTestCase):
             ).count(),
             1,
         )
+
+    def test_lock_retry_exhaustion_reads_back_final_state(self):
+        """退避耗尽后读取最终状态，不把锁竞争变成 500。"""
+        client = APIClient()
+        client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
+        path = f"/api/v1/invitations/{self.invitation.id}/transition"
+
+        # 另一“并发”请求已经把邀请处理为 accepted。
+        Invitation.objects.filter(pk=self.invitation.id).update(
+            status=RequestStatus.ACCEPTED
+        )
+
+        # 当前请求的写锁始终拿不到，且已耗尽全部重试。
+        def locked(*args, **kwargs):
+            raise OperationalError("database table is locked")
+
+        with patch.object(InvitationTransitionView, "sqlite_lock_retries", 2), patch.object(
+            InvitationTransitionView, "_transition", side_effect=locked
+        ):
+            response = client.post(path, {"action": "accept"}, format="json")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["status"], "accepted")
+        self.assertEqual(TeamMember.objects.filter(team=self.team, user=self.invitee).count(), 0)
+
+    def test_sqlite_busy_is_retryable(self):
+        """SQLite 的 busy 与 locked 一样可重试，非 SQLite 不重试。"""
+        self.assertTrue(
+            InvitationTransitionView._is_retryable_lock(
+                OperationalError("database is busy")
+            )
+        )
+        self.assertTrue(
+            InvitationTransitionView._is_retryable_lock(
+                OperationalError("database is locked")
+            )
+        )
+        with patch("core.views.connection.vendor", "postgresql"):
+            self.assertFalse(
+                InvitationTransitionView._is_retryable_lock(
+                    OperationalError("database is locked")
+                )
+            )

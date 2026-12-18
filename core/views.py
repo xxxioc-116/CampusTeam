@@ -155,6 +155,7 @@ class ReceivedInvitationListView(generics.ListAPIView):
 class InvitationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
     sqlite_lock_retries = 5
+    lock_backoff_base = 0.01
 
     def post(self, request, pk):
         serializer = self.get_serializer(data=request.data)
@@ -175,10 +176,56 @@ class InvitationTransitionView(generics.GenericAPIView):
             try:
                 return self._transition(request, pk, action, target_status, ownership)
             except OperationalError as exc:
-                is_sqlite_lock = connection.vendor == "sqlite" and "locked" in str(exc).lower()
-                if not is_sqlite_lock or attempt == self.sqlite_lock_retries - 1:
+                if not self._is_retryable_lock(exc):
                     raise
-                sleep(0.01 * (2**attempt))
+                if attempt + 1 < self.sqlite_lock_retries:
+                    sleep(self.lock_backoff_base * (2**attempt))
+                    continue
+                # 退避耗尽：不再把 SQLite 锁竞争变成 500，重新读取最终状态并按幂等语义返回。
+                return self._read_back(request, pk, action, target_status)
+
+    @staticmethod
+    def _is_retryable_lock(exc):
+        """识别 SQLite 的 locked / busy 两类锁冲突，其他数据库异常照常抛出。"""
+        if connection.vendor != "sqlite":
+            return False
+        message = str(exc).lower()
+        return "locked" in message or "busy" in message
+
+    @staticmethod
+    def _read_back(request, pk, action, target_status):
+        """锁冲突重试耗尽后的兜底：读取邀请当前状态，保证同一操作返回同一最终状态。"""
+        instance = generics.get_object_or_404(
+            Invitation.objects.select_related(
+                "team", "team__project", "invitee", "inviter"
+            ),
+            pk=pk,
+        )
+        if action == "withdraw" and instance.inviter_id != request.user.id:
+            raise PermissionDenied("仅邀请人可以撤回")
+        if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
+            raise PermissionDenied("仅被邀请人可以处理邀请")
+
+        if instance.status == target_status:
+            return Response(InvitationSerializer(instance).data)
+        if instance.status != RequestStatus.PENDING:
+            return Response(
+                {
+                    "code": "invitation_already_processed",
+                    "message": "邀请已由其他操作处理",
+                    "details": {},
+                },
+                status=409,
+            )
+        # 仍为 pending：让客户端按 409 重新加载状态，而不是返回 500。
+        return Response(
+            {
+                "code": "invitation_transition_in_progress",
+                "message": "邀请状态更新仍在进行，请稍后重新加载状态",
+                "details": {},
+            },
+            status=409,
+        )
 
     @staticmethod
     def _transition(request, pk, action, target_status, ownership):
