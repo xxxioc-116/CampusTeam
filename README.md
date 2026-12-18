@@ -6,7 +6,7 @@ CampusTeam 面向学科竞赛、课程项目、科研训练和创新创业活动
 
 ## 当前状态
 
-P0、P1 主链路以及团队健康度、管理员统计、真实浏览器 E2E 和性能回归均已合并到 `main`。运行方法见 [本地交付说明](docs/local-handoff.md)，答辩步骤见 [演示脚本](docs/demo-script.md)，完整证据见 [答辩证据索引](docs/evidence-index.md)。
+P0、P1 主链路以及团队健康度、管理员统计、真实浏览器 E2E 和性能回归均已合并到 `main`。运行方法见 [本地交付说明](docs/local-handoff.md)，Windows 从零启动与双账号验收见 [干净环境启动说明](docs/windows-clean-start.md) 与 [本机执行记录](docs/clean-start-verification.md)，答辩步骤见 [演示脚本](docs/demo-script.md)，完整证据见 [答辩证据索引](docs/evidence-index.md)。
 
 当前版本为 v1.0.0 课程交付候选版，提供 Django/DRF 后端、Vue 前端、Token 认证、角色权限、项目检索、团队申请/邀请、可解释推荐、健康度与风险预警、管理员统计、审计日志、演示数据和全链路自动化测试。
 
