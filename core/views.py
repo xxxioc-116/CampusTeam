@@ -282,9 +282,13 @@ class InvitationTransitionView(generics.GenericAPIView):
                 )
 
             if action == "accept":
-                if instance.team.members.count() >= instance.team.project.max_members:
-                    raise ValidationError("团队人数已满")
-                TeamMember.objects.get_or_create(team=instance.team, user=instance.invitee)
+                membership_exists = instance.team.members.filter(
+                    user=instance.invitee
+                ).exists()
+                if not membership_exists:
+                    if instance.team.members.count() >= instance.team.project.max_members:
+                        raise ValidationError("团队人数已满")
+                    TeamMember.objects.create(team=instance.team, user=instance.invitee)
             audit(request.user, f"invitation.{action}", instance, status=instance.status)
             return Response(InvitationSerializer(instance).data)
 

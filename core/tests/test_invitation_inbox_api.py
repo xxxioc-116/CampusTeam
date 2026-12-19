@@ -7,7 +7,16 @@ from django.test import TestCase, TransactionTestCase
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
-from core.models import AuditLog, Invitation, Project, RequestStatus, Team, TeamMember, User
+from core.models import (
+    Application,
+    AuditLog,
+    Invitation,
+    Project,
+    RequestStatus,
+    Team,
+    TeamMember,
+    User,
+)
 from core.views import InvitationTransitionView
 
 
@@ -76,6 +85,47 @@ class InvitationInboxApiTests(TestCase):
         conflicting = self.client.post(path, {"action": "reject"}, format="json")
         self.assertEqual(conflicting.status_code, 409)
         self.assertEqual(conflicting.data["code"], "invitation_already_processed")
+
+    def test_accepting_old_invitation_after_application_fills_team_is_idempotent(self):
+        """An existing member can accept an older invitation after the team becomes full."""
+        self.project.max_members = 2
+        self.project.save(update_fields=["max_members"])
+        application = Application.objects.create(
+            project=self.project,
+            applicant=self.invitee,
+        )
+
+        self.auth(self.leader)
+        application_response = self.client.post(
+            f"/api/v1/applications/{application.id}/transition",
+            {"action": "accept"},
+            format="json",
+        )
+        self.assertEqual(application_response.status_code, 200)
+        self.assertEqual(self.team.members.count(), self.project.max_members)
+
+        self.auth(self.invitee)
+        invitation_response = self.client.post(
+            f"/api/v1/invitations/{self.invitation.id}/transition",
+            {"action": "accept"},
+            format="json",
+        )
+
+        self.assertEqual(invitation_response.status_code, 200)
+        self.assertEqual(invitation_response.data["status"], RequestStatus.ACCEPTED)
+        self.assertEqual(
+            TeamMember.objects.filter(team=self.team, user=self.invitee).count(),
+            1,
+        )
+        self.assertEqual(self.team.members.count(), self.project.max_members)
+        self.assertEqual(
+            AuditLog.objects.filter(
+                action="invitation.accept",
+                target_type="Invitation",
+                target_id=str(self.invitation.id),
+            ).count(),
+            1,
+        )
 
     def test_only_pending_compare_and_swap_can_create_side_effects(self):
         self.auth(self.invitee)
