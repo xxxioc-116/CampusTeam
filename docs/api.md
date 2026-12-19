@@ -41,8 +41,9 @@
 - `GET /invitations` 返回本人收到的邀请，包含团队名称、邀请人、留言、状态和时间，按创建时间倒序。
 - `POST /invitations/{id}/transition`，请求体 `action=accept|reject|withdraw`。
 - 接受申请和接受邀请共用同一团队容量校验。团队已满时返回 HTTP 400，请求保持待处理。最后一个名额只能由一条并发请求占用。
-- 同一项目/团队只允许一条待处理记录；已处理记录不能重复操作；接受时校验团队容量。
-- 已处理邀请再次操作返回 409 `invitation_already_processed`；非邀请相关用户返回 403。
+- 同一项目/团队只允许一条待处理记录；接受时校验团队容量。
+- 邀请状态变更支持安全重试：已完成的同一 `action` 再次提交返回当前邀请和 200，不重复写入成员或审计记录；改用其他 `action` 返回 409 `invitation_already_processed`。
+- 接受邀请时先获取与申请流程相同的项目容量写锁，再以 `status=pending` 为条件执行数据库原子更新；该 compare-and-swap 规则在默认 SQLite 与目标数据库上均只允许一个请求取得变更权。SQLite 的短暂写锁冲突（`locked`/`busy`）使用有上限的退避重试；重试耗尽后重新读取最终状态，同一操作返回 200 与当前状态，仍为 pending 则返回 409 `invitation_transition_in_progress` 供客户端重载，不会因锁竞争返回 500。只有成功变更状态的请求可以写入成员和审计记录；非邀请相关用户返回 403。
 
 ### 统一错误
 

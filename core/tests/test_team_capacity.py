@@ -3,7 +3,9 @@ from threading import Barrier
 
 from django.db import connection, connections
 from django.test import TransactionTestCase
+from rest_framework.authtoken.models import Token
 from rest_framework.exceptions import ValidationError
+from rest_framework.test import APIClient
 
 from core.models import Application, AuditLog, Invitation, Project, RequestStatus, Team, TeamMember, User
 from core.services import InvitationAlreadyProcessed, transition_request
@@ -61,6 +63,58 @@ class TeamCapacityTests(TransactionTestCase):
             application = pool.submit(accept, Application, self.application.pk, self.owner)
             invitation = pool.submit(accept, Invitation, self.invitation.pk, self.invitee)
             self.assertCountEqual([application.result(), invitation.result()], ["accepted", "团队人数已满"])
+
+        self.application.refresh_from_db()
+        self.invitation.refresh_from_db()
+        self.assertCountEqual(
+            [self.application.status, self.invitation.status],
+            [RequestStatus.ACCEPTED, RequestStatus.PENDING],
+        )
+        self.assertEqual(self.team.members.count(), 2)
+    def test_application_and_invitation_api_compete_for_last_slot(self):
+        """The idempotent invitation endpoint keeps the shared capacity lock."""
+        if connection.vendor == "sqlite" and connection.creation.is_in_memory_db(
+            connection.settings_dict["NAME"]
+        ):
+            self.skipTest("Run with a file-backed SQLite test database or MySQL.")
+
+        start = Barrier(2, timeout=10)
+        invitee_token = Token.objects.create(user=self.invitee)
+
+        def accept_application():
+            try:
+                request = Application.objects.get(pk=self.application.pk)
+                start.wait()
+                transition_request(request, "accept", self.owner)
+                return "accepted"
+            except ValidationError as error:
+                return str(error.detail[0])
+            finally:
+                connections.close_all()
+
+        def accept_invitation_via_api():
+            try:
+                client = APIClient()
+                client.credentials(HTTP_AUTHORIZATION=f"Token {invitee_token.key}")
+                start.wait()
+                response = client.post(
+                    f"/api/v1/invitations/{self.invitation.pk}/transition",
+                    {"action": "accept"},
+                    format="json",
+                )
+                if response.status_code == 200:
+                    return "accepted"
+                return str(response.data["details"][0])
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            application = pool.submit(accept_application)
+            invitation = pool.submit(accept_invitation_via_api)
+            self.assertCountEqual(
+                [application.result(), invitation.result()],
+                ["accepted", "团队人数已满"],
+            )
 
         self.application.refresh_from_db()
         self.invitation.refresh_from_db()

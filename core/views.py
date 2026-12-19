@@ -1,7 +1,12 @@
-from django.db.models import Q
+from time import sleep
+
+from django.db import OperationalError, connection, transaction
+from django.db.models import F, Q
+from django.utils import timezone
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import action, api_view, permission_classes
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
@@ -149,18 +154,143 @@ class ReceivedInvitationListView(generics.ListAPIView):
 
 class InvitationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
+    sqlite_lock_retries = 5
+    lock_backoff_base = 0.01
 
     def post(self, request, pk):
-        instance = generics.get_object_or_404(Invitation.objects.select_related("team", "team__project", "invitee", "inviter"), pk=pk)
-        if instance.invitee_id != request.user.id and instance.inviter_id != request.user.id:
-            from rest_framework.exceptions import PermissionDenied
-            raise PermissionDenied("无权处理该邀请")
-        if instance.status != RequestStatus.PENDING:
-            return Response({"code": "invitation_already_processed", "message": "邀请已处理，请勿重复操作", "details": {}}, status=409)
-        serializer = self.get_serializer(data=request.data, context={"instance": instance})
+        serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        transition_request(instance, serializer.validated_data["action"], request.user)
-        return Response(InvitationSerializer(instance).data)
+        action = serializer.validated_data["action"]
+        target_status = {
+            "accept": RequestStatus.ACCEPTED,
+            "reject": RequestStatus.REJECTED,
+            "withdraw": RequestStatus.WITHDRAWN,
+        }[action]
+        ownership = (
+            {"inviter_id": request.user.id}
+            if action == "withdraw"
+            else {"invitee_id": request.user.id}
+        )
+
+        for attempt in range(self.sqlite_lock_retries):
+            try:
+                return self._transition(request, pk, action, target_status, ownership)
+            except OperationalError as exc:
+                if not self._is_retryable_lock(exc):
+                    raise
+                if attempt + 1 < self.sqlite_lock_retries:
+                    sleep(self.lock_backoff_base * (2**attempt))
+                    continue
+                # 退避耗尽：不再把 SQLite 锁竞争变成 500，重新读取最终状态并按幂等语义返回。
+                return self._read_back(request, pk, action, target_status)
+
+    @staticmethod
+    def _is_retryable_lock(exc):
+        """识别 SQLite 的 locked / busy 两类锁冲突，其他数据库异常照常抛出。"""
+        if connection.vendor != "sqlite":
+            return False
+        message = str(exc).lower()
+        return "locked" in message or "busy" in message
+
+    @staticmethod
+    def _read_back(request, pk, action, target_status):
+        """锁冲突重试耗尽后的兜底：读取邀请当前状态，保证同一操作返回同一最终状态。"""
+        instance = generics.get_object_or_404(
+            Invitation.objects.select_related(
+                "team", "team__project", "invitee", "inviter"
+            ),
+            pk=pk,
+        )
+        if action == "withdraw" and instance.inviter_id != request.user.id:
+            raise PermissionDenied("仅邀请人可以撤回")
+        if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
+            raise PermissionDenied("仅被邀请人可以处理邀请")
+
+        if instance.status == target_status:
+            return Response(InvitationSerializer(instance).data)
+        if instance.status != RequestStatus.PENDING:
+            return Response(
+                {
+                    "code": "invitation_already_processed",
+                    "message": "邀请已由其他操作处理",
+                    "details": {},
+                },
+                status=409,
+            )
+        # 仍为 pending：让客户端按 409 重新加载状态，而不是返回 500。
+        return Response(
+            {
+                "code": "invitation_transition_in_progress",
+                "message": "邀请状态更新仍在进行，请稍后重新加载状态",
+                "details": {},
+            },
+            status=409,
+        )
+
+    @staticmethod
+    def _transition(request, pk, action, target_status, ownership):
+        with transaction.atomic():
+            if action == "accept":
+                # Applications and invitations must acquire the same project
+                # write lock before checking capacity. This preserves the
+                # last-slot guarantee added by the team-capacity workflow,
+                # while the invitation CAS below still owns idempotency.
+                project_id = (
+                    Invitation.objects.filter(pk=pk)
+                    .values_list("team__project_id", flat=True)
+                    .first()
+                )
+                if project_id is not None:
+                    Project.objects.filter(pk=project_id).update(
+                        max_members=F("max_members")
+                    )
+            # Perform the state claim as the first database operation.  Unlike
+            # select_for_update(), this conditional UPDATE is effective on
+            # SQLite as well as PostgreSQL: only one request can change a
+            # pending invitation, and only that request may emit membership
+            # and audit side effects.
+            updated = Invitation.objects.filter(
+                pk=pk,
+                status=RequestStatus.PENDING,
+                **ownership,
+            ).update(
+                status=target_status,
+                updated_at=timezone.now(),
+            )
+            instance = generics.get_object_or_404(
+                Invitation.objects.select_related(
+                    "team", "team__project", "invitee", "inviter"
+                ),
+                pk=pk,
+            )
+
+            if action == "withdraw" and instance.inviter_id != request.user.id:
+                raise PermissionDenied("仅邀请人可以撤回")
+            if action in {"accept", "reject"} and instance.invitee_id != request.user.id:
+                raise PermissionDenied("仅被邀请人可以处理邀请")
+
+            if not updated:
+                if instance.status == target_status:
+                    return Response(InvitationSerializer(instance).data)
+                return Response(
+                    {
+                        "code": "invitation_already_processed",
+                        "message": "邀请已由其他操作处理",
+                        "details": {},
+                    },
+                    status=409,
+                )
+
+            if action == "accept":
+                membership_exists = instance.team.members.filter(
+                    user=instance.invitee
+                ).exists()
+                if not membership_exists:
+                    if instance.team.members.count() >= instance.team.project.max_members:
+                        raise ValidationError("团队人数已满")
+                    TeamMember.objects.create(team=instance.team, user=instance.invitee)
+            audit(request.user, f"invitation.{action}", instance, status=instance.status)
+            return Response(InvitationSerializer(instance).data)
 
 
 class AuditLogView(generics.ListAPIView):

@@ -85,8 +85,12 @@ class StatusTransitionSerializer(serializers.Serializer):
     action = serializers.ChoiceField(choices=["accept", "reject", "withdraw"])
 
     def validate(self, attrs):
-        instance = self.context["instance"]
-        if instance.status != RequestStatus.PENDING:
+        instance = self.context.get("instance")
+        if (
+            instance is not None
+            and instance.status != RequestStatus.PENDING
+            and not self.context.get("allow_processed", False)
+        ):
             raise serializers.ValidationError("仅待处理记录可以变更状态")
         return attrs
 

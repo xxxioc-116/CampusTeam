@@ -6,6 +6,10 @@
 
 - Add an authenticated invitation inbox with accept/reject actions, processed-state protection, team refresh, empty/error states and frontend/backend regression coverage (#45).
 
+### Fixed
+
+- Make invitation transitions safe to retry after an interrupted response, using an atomic pending-state claim to prevent duplicate membership and audit side effects under the default SQLite database and preserving conflicts between different actions (#54). Accepting an invitation now shares the project-capacity lock with applications, so only one request can claim the final team slot. SQLite lock contention (`locked`/`busy`) is retried with bounded backoff; on exhaustion the final state is read back so the same action returns the current state (200) or a retryable 409 instead of a 500.
+
 ## 1.0.0 - 2026-10-31
 
 ### Added
