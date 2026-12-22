@@ -164,7 +164,7 @@ describe("角色与登录态兼容", () => {
   });
 });
 
-test("项目发布响应保留团队编号和成员入口", () => {
+it("项目发布响应保留团队编号和成员入口", () => {
   const project = adaptResponse(
     "/projects",
     {

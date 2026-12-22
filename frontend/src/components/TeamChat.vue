@@ -52,9 +52,9 @@ async function send() {
   }
 }
 onMounted(() => {
-  refresh();
+  void refresh();
   poll = setInterval(() => {
-    if (!sending.value) refresh();
+    if (!sending.value) void refresh();
   }, 3000);
 });
 onUnmounted(() => {
