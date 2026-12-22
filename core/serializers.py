@@ -1,3 +1,4 @@
+from .models import RecommendationRequirement
 from django.contrib.auth import authenticate
 from django.db import transaction
 from rest_framework import serializers
@@ -42,10 +43,18 @@ class LoginSerializer(serializers.Serializer):
 
 class ProjectSerializer(serializers.ModelSerializer):
     owner = UserSerializer(read_only=True)
+    team_id = serializers.IntegerField(source="team.id", read_only=True, default=None)
+    can_view_team = serializers.SerializerMethodField()
+
+    def get_can_view_team(self, project):
+        request = self.context.get("request")
+        if not request or not request.user.is_authenticated:
+            return False
+        return TeamMember.objects.filter(team__project=project, user=request.user).exists()
 
     class Meta:
         model = Project
-        fields = ["id", "owner", "title", "description", "project_type", "status", "max_members", "created_at", "updated_at"]
+        fields = ["id", "owner", "title", "description", "project_type", "status", "max_members", "created_at", "updated_at", "team_id", "can_view_team"]
         read_only_fields = ["id", "owner", "created_at", "updated_at"]
 
     @transaction.atomic
@@ -54,6 +63,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         project = Project.objects.create(owner=owner, **validated_data)
         team = Team.objects.create(project=project, leader=owner)
         TeamMember.objects.create(team=team, user=owner)
+        RecommendationRequirement.objects.create(team=team, abilities=[60] * 5)
         if owner.role == User.Role.STUDENT:
             owner.role = User.Role.LEADER
             owner.save(update_fields=["role"])

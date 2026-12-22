@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount, reactive, ref } from "vue";
 import { ElMessage } from "element-plus";
+import { auth } from "../auth.js";
 import { api, isDemo, query } from "../api/index.js";
 import { STATUS_LABEL } from "../api/adapters.js";
 import AsyncState from "../components/AsyncState.vue";
@@ -61,6 +62,36 @@ async function apply(project) {
     applying.value.delete(project.id);
   }
 }
+
+const publishing = ref(false);
+const showPublish = ref(false);
+const publishError = ref("");
+const draft = reactive({ title: "", description: "", project_type: "competition", max_members: 4 });
+async function publish() {
+  if (publishing.value || !draft.title.trim() || !draft.description.trim()) return;
+  publishing.value = true;
+  publishError.value = "";
+  try {
+    await api("/projects", { method: "POST", body: {
+      ...draft, title: draft.title.trim(), description: draft.description.trim(),
+    } });
+    showPublish.value = false;
+    Object.assign(draft, { title: "", description: "", project_type: "competition", max_members: 4 });
+    Object.assign(filters, { search: "", category: "", skill: "" });
+    search();
+    try {
+      auth.user = (await api("/profiles/me")).user;
+    } catch {
+      ElMessage.warning("项目已发布。重新登录可刷新队长身份。");
+      return;
+    }
+    ElMessage.success("招募已发布，团队已创建");
+  } catch (e) {
+    publishError.value = e.message;
+  } finally {
+    publishing.value = false;
+  }
+}
 onMounted(load);
 onBeforeUnmount(() => {
   sequence++;
@@ -73,6 +104,30 @@ onBeforeUnmount(() => {
     <h1>项目大厅</h1>
     <p>发现值得投入的想法，找到需要你的团队。</p>
   </div>
+
+  <el-button v-if="!isDemo" type="primary" @click="showPublish = true">发布招募</el-button>
+  <el-dialog v-model="showPublish" title="发布招募" width="min(540px, 92vw)"
+    :close-on-click-modal="!publishing" :close-on-press-escape="!publishing" :show-close="!publishing">
+    <el-form label-position="top" @submit.prevent="publish">
+      <el-form-item label="项目名称"><el-input v-model="draft.title" maxlength="120" /></el-form-item>
+      <el-form-item label="项目类别">
+        <el-select v-model="draft.project_type">
+          <el-option label="学科竞赛" value="competition" />
+          <el-option label="创新创业" value="innovation" />
+          <el-option label="课程项目" value="course" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="团队人数上限（含队长）">
+        <el-input-number v-model="draft.max_members" :min="2" :max="20" />
+      </el-form-item>
+      <el-form-item label="项目介绍与招募要求">
+        <el-input v-model="draft.description" type="textarea" :rows="5" placeholder="填写项目进度、岗位和分工" />
+      </el-form-item>
+      <p v-if="publishError" role="alert">{{ publishError }}</p>
+      <el-button type="primary" native-type="submit" :loading="publishing"
+        :disabled="!draft.title.trim() || !draft.description.trim() || !draft.max_members">确认发布</el-button>
+    </el-form>
+  </el-dialog>
   <form class="panel filters" @submit.prevent="search">
     <label
       >搜索项目<input

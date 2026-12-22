@@ -112,6 +112,7 @@ async function submit() {
           }}</router-link
         >
       </p>
+      <p v-if="!registering && !isDemo"><router-link to="/forgot-password">忘记密码？</router-link></p>
       <p v-if="isDemo" class="hint">
         演示账号：student / captain / admin<br />统一密码：Campus123!<br />演示注册请使用虚构信息。
       </p>

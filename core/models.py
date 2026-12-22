@@ -131,3 +131,13 @@ class AuditLog(models.Model):
         ordering = ["-created_at"]
         indexes = [models.Index(fields=["actor", "-created_at"]), models.Index(fields=["action", "-created_at"])]
 
+
+
+class TeamMessage(models.Model):
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="messages")
+    sender = models.ForeignKey(User, on_delete=models.PROTECT, related_name="team_messages")
+    body = models.CharField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["team", "-id"], name="team_message_timeline")]
