@@ -18,7 +18,8 @@ async function refresh() {
   try {
     const latest = await api(chatPath(), { signal: request.signal });
     const list = timeline.value;
-    const follow = !list || list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+    const follow =
+      !list || list.scrollHeight - list.scrollTop - list.clientHeight < 40;
     messages.value = latest;
     error.value = "";
     if (follow) await scrollToLatest();
@@ -39,7 +40,8 @@ async function send() {
   sending.value = true;
   try {
     const message = await api(chatPath(), { method: "POST", body: { body } });
-    if (!messages.value.some((item) => item.id === message.id)) messages.value.push(message);
+    if (!messages.value.some((item) => item.id === message.id))
+      messages.value.push(message);
     draft.value = "";
     await refresh();
     await scrollToLatest();
@@ -51,7 +53,9 @@ async function send() {
 }
 onMounted(() => {
   refresh();
-  poll = setInterval(() => { if (!sending.value) refresh(); }, 3000);
+  poll = setInterval(() => {
+    if (!sending.value) refresh();
+  }, 3000);
 });
 onUnmounted(() => {
   clearInterval(poll);
@@ -63,25 +67,46 @@ onUnmounted(() => {
   <section class="panel chat">
     <p v-if="error" role="alert">{{ error }}</p>
     <div ref="timeline" class="chat-timeline">
-      <p v-if="!messages.length && !error" class="muted chat-empty">暂无消息，发一条消息开始交流。</p>
+      <p v-if="!messages.length && !error" class="muted chat-empty">
+        暂无消息，发一条消息开始交流。
+      </p>
       <ol v-else class="chat-list" aria-label="最近 50 条消息">
-      <li v-for="message in messages" :key="message.id">
-        <strong>{{ message.sender_name }}</strong>
-        <time :datetime="message.created_at">{{ new Date(message.created_at).toLocaleString() }}</time>
-        <p>{{ message.body }}</p>
-      </li>
+        <li v-for="message in messages" :key="message.id">
+          <strong>{{ message.sender_name }}</strong>
+          <time :datetime="message.created_at">{{
+            new Date(message.created_at).toLocaleString()
+          }}</time>
+          <p>{{ message.body }}</p>
+        </li>
       </ol>
     </div>
     <form @submit.prevent="send">
-      <el-input v-model="draft" type="textarea" :rows="2" maxlength="1000"
-        aria-label="团队消息" placeholder="输入团队消息" :disabled="sending" />
-      <el-button native-type="submit" type="primary" :loading="sending" :disabled="!draft.trim()">发送</el-button>
+      <el-input
+        v-model="draft"
+        type="textarea"
+        :rows="2"
+        maxlength="1000"
+        aria-label="团队消息"
+        placeholder="输入团队消息"
+        :disabled="sending"
+      />
+      <el-button
+        native-type="submit"
+        type="primary"
+        :loading="sending"
+        :disabled="!draft.trim()"
+        >发送</el-button
+      >
     </form>
   </section>
 </template>
 
 <style scoped>
-.chat { display: grid; gap: 16px; margin-bottom: 20px; }
+.chat {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
 .chat-timeline {
   height: clamp(290px, 52vh, 680px);
   overflow-y: auto;
@@ -90,10 +115,34 @@ onUnmounted(() => {
   border-radius: 10px;
   padding: 16px;
 }
-.chat-empty { text-align: center; margin: 40px 0; }
-.chat-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
-.chat-list li { background: #fff; border-radius: 8px; padding: 12px 14px; }
-.chat-list p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
-time { margin-left: 12px; font-size: 0.85rem; color: #526963; }
-form button { display: block; margin: 10px 0 0 auto; }
+.chat-empty {
+  text-align: center;
+  margin: 40px 0;
+}
+.chat-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.chat-list li {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.chat-list p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0 0;
+}
+time {
+  margin-left: 12px;
+  font-size: 0.85rem;
+  color: #526963;
+}
+form button {
+  display: block;
+  margin: 10px 0 0 auto;
+}
 </style>

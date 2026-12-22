@@ -1,7 +1,7 @@
 from time import sleep
 
 from django.db import OperationalError, connection, transaction
-from django.db.models import F, Q
+from django.db.models import Exists, F, OuterRef, Prefetch, Q
 from django.utils import timezone
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
@@ -69,7 +69,11 @@ class ProjectViewSet(viewsets.ModelViewSet):
     http_method_names = ["get", "post", "patch", "head", "options"]
 
     def get_queryset(self):
-        qs = Project.objects.select_related("owner").all()
+        membership = TeamMember.objects.filter(team__project=OuterRef("pk"), user=self.request.user)
+        owner_memberships = TeamMember.objects.only("user_id", "team_id").order_by("team_id")
+        qs = Project.objects.select_related("owner", "team").prefetch_related(
+            Prefetch("owner__team_memberships", queryset=owner_memberships, to_attr="ordered_memberships")
+        ).annotate(can_view_team=Exists(membership))
         keyword = self.request.query_params.get("keyword", "").strip()
         project_type = self.request.query_params.get("type", "").strip()
         project_status = self.request.query_params.get("status", "").strip()

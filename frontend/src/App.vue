@@ -40,9 +40,13 @@ watch(
           <el-button text>{{ auth.user?.display_name || "账号" }} ▾</el-button>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item v-if="!isDemo" @click="router.push('/account')">用户中心</el-dropdown-item>
+              <el-dropdown-item v-if="!isDemo" @click="router.push('/account')"
+                >用户中心</el-dropdown-item
+              >
               <el-dropdown-item @click="logout">切换账号</el-dropdown-item>
-              <el-dropdown-item divided @click="logout">退出登录</el-dropdown-item>
+              <el-dropdown-item divided @click="logout"
+                >退出登录</el-dropdown-item
+              >
             </el-dropdown-menu>
           </template>
         </el-dropdown>

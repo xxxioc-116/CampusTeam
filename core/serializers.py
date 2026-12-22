@@ -1,15 +1,16 @@
-from .models import RecommendationRequirement
 from django.contrib.auth import authenticate
 from django.db import transaction
 from rest_framework import serializers
 
-from .models import Application, Invitation, Project, RequestStatus, Team, TeamMember, User
+from .models import Application, Invitation, Project, RecommendationRequirement, RequestStatus, Team, TeamMember, User
 
 
 class UserSerializer(serializers.ModelSerializer):
     team_id = serializers.SerializerMethodField()
 
     def get_team_id(self, user):
+        if hasattr(user, "ordered_memberships"):
+            return next((member.team_id for member in user.ordered_memberships), None)
         return user.team_memberships.order_by("team_id").values_list("team_id", flat=True).first()
 
     class Meta:
@@ -44,13 +45,7 @@ class LoginSerializer(serializers.Serializer):
 class ProjectSerializer(serializers.ModelSerializer):
     owner = UserSerializer(read_only=True)
     team_id = serializers.IntegerField(source="team.id", read_only=True, default=None)
-    can_view_team = serializers.SerializerMethodField()
-
-    def get_can_view_team(self, project):
-        request = self.context.get("request")
-        if not request or not request.user.is_authenticated:
-            return False
-        return TeamMember.objects.filter(team__project=project, user=request.user).exists()
+    can_view_team = serializers.BooleanField(read_only=True, default=False)
 
     class Meta:
         model = Project
@@ -67,6 +62,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         if owner.role == User.Role.STUDENT:
             owner.role = User.Role.LEADER
             owner.save(update_fields=["role"])
+        project.can_view_team = True
         return project
 
 

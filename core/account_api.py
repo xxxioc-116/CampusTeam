@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import User
+from .services import audit
 
 
 class RecoveryTokens(PasswordResetTokenGenerator):
@@ -29,18 +30,19 @@ class PasswordResetInput(serializers.Serializer):
     new_password = serializers.CharField(min_length=8, max_length=256, trim_whitespace=False)
 
 
-def invalid(message):
-    return Response({"message": message}, status=400)
+def invalid(code, message):
+    return Response({"code": code, "message": message, "details": {}}, status=400)
 
 
-def save_password(user, value):
+def save_password(user, value, action):
     try:
         password_validation.validate_password(value, user=user)
     except ValidationError as exc:
-        return invalid(" ".join(exc.messages))
+        return invalid("weak_password", " ".join(exc.messages))
     user.set_password(value)
     user.save(update_fields=["password"])
     Token.objects.filter(user=user).delete()
+    audit(user, action, user)
     return Response(status=204)
 
 
@@ -51,11 +53,11 @@ class AccountPasswordView(APIView):
     def post(self, request):
         values = PasswordChangeInput(data=request.data)
         if not values.is_valid():
-            return invalid("请输入当前密码和 8–256 位新密码。")
+            return invalid("invalid_password_change", "请输入当前密码和 8–256 位新密码。")
         user = User.objects.select_for_update().get(pk=request.user.pk)
         if not user.check_password(values.validated_data["current_password"]):
-            return invalid("当前密码不正确。")
-        return save_password(user, values.validated_data["new_password"])
+            return invalid("invalid_current_password", "当前密码不正确。")
+        return save_password(user, values.validated_data["new_password"], "account.password_changed")
 
 
 class RecoveryCodeView(APIView):
@@ -64,7 +66,7 @@ class RecoveryCodeView(APIView):
     def post(self, request):
         password = request.data.get("current_password")
         if not isinstance(password, str) or len(password) > 256 or not request.user.check_password(password):
-            return invalid("请输入正确的当前密码。")
+            return invalid("invalid_current_password", "请输入正确的当前密码。")
         response = Response({"recovery_code": recovery_tokens.make_token(request.user)})
         response["Cache-Control"] = "no-store"
         return response
@@ -78,9 +80,9 @@ class PasswordResetView(APIView):
     def post(self, request):
         values = PasswordResetInput(data=request.data)
         if not values.is_valid():
-            return invalid("请输入用户名、恢复码和 8–256 位新密码。")
+            return invalid("invalid_password_reset", "请输入用户名、恢复码和 8–256 位新密码。")
         data = values.validated_data
         user = User.objects.select_for_update().filter(username=data["username"], is_active=True).first()
         if not recovery_tokens.check_token(user, data["recovery_code"]):
-            return invalid("用户名或恢复码错误，或者恢复码已失效。")
-        return save_password(user, data["new_password"])
+            return invalid("invalid_recovery_code", "用户名或恢复码错误，或者恢复码已失效。")
+        return save_password(user, data["new_password"], "account.password_reset")

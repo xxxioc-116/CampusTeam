@@ -66,17 +66,33 @@ async function apply(project) {
 const publishing = ref(false);
 const showPublish = ref(false);
 const publishError = ref("");
-const draft = reactive({ title: "", description: "", project_type: "competition", max_members: 4 });
+const draft = reactive({
+  title: "",
+  description: "",
+  project_type: "competition",
+  max_members: 4,
+});
 async function publish() {
-  if (publishing.value || !draft.title.trim() || !draft.description.trim()) return;
+  if (publishing.value || !draft.title.trim() || !draft.description.trim())
+    return;
   publishing.value = true;
   publishError.value = "";
   try {
-    await api("/projects", { method: "POST", body: {
-      ...draft, title: draft.title.trim(), description: draft.description.trim(),
-    } });
+    await api("/projects", {
+      method: "POST",
+      body: {
+        ...draft,
+        title: draft.title.trim(),
+        description: draft.description.trim(),
+      },
+    });
     showPublish.value = false;
-    Object.assign(draft, { title: "", description: "", project_type: "competition", max_members: 4 });
+    Object.assign(draft, {
+      title: "",
+      description: "",
+      project_type: "competition",
+      max_members: 4,
+    });
     Object.assign(filters, { search: "", category: "", skill: "" });
     search();
     try {
@@ -105,11 +121,21 @@ onBeforeUnmount(() => {
     <p>发现值得投入的想法，找到需要你的团队。</p>
   </div>
 
-  <el-button v-if="!isDemo" type="primary" @click="showPublish = true">发布招募</el-button>
-  <el-dialog v-model="showPublish" title="发布招募" width="min(540px, 92vw)"
-    :close-on-click-modal="!publishing" :close-on-press-escape="!publishing" :show-close="!publishing">
+  <el-button v-if="!isDemo" type="primary" @click="showPublish = true"
+    >发布招募</el-button
+  >
+  <el-dialog
+    v-model="showPublish"
+    title="发布招募"
+    width="min(540px, 92vw)"
+    :close-on-click-modal="!publishing"
+    :close-on-press-escape="!publishing"
+    :show-close="!publishing"
+  >
     <el-form label-position="top" @submit.prevent="publish">
-      <el-form-item label="项目名称"><el-input v-model="draft.title" maxlength="120" /></el-form-item>
+      <el-form-item label="项目名称"
+        ><el-input v-model="draft.title" maxlength="120"
+      /></el-form-item>
       <el-form-item label="项目类别">
         <el-select v-model="draft.project_type">
           <el-option label="学科竞赛" value="competition" />
@@ -121,11 +147,23 @@ onBeforeUnmount(() => {
         <el-input-number v-model="draft.max_members" :min="2" :max="20" />
       </el-form-item>
       <el-form-item label="项目介绍与招募要求">
-        <el-input v-model="draft.description" type="textarea" :rows="5" placeholder="填写项目进度、岗位和分工" />
+        <el-input
+          v-model="draft.description"
+          type="textarea"
+          :rows="5"
+          placeholder="填写项目进度、岗位和分工"
+        />
       </el-form-item>
       <p v-if="publishError" role="alert">{{ publishError }}</p>
-      <el-button type="primary" native-type="submit" :loading="publishing"
-        :disabled="!draft.title.trim() || !draft.description.trim() || !draft.max_members">确认发布</el-button>
+      <el-button
+        type="primary"
+        native-type="submit"
+        :loading="publishing"
+        :disabled="
+          !draft.title.trim() || !draft.description.trim() || !draft.max_members
+        "
+        >确认发布</el-button
+      >
     </el-form>
   </el-dialog>
   <form class="panel filters" @submit.prevent="search">

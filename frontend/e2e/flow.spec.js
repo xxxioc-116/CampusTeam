@@ -16,7 +16,8 @@ test("未登录拦截、登录错误、退出", async ({ page }) => {
   await page.getByLabel("密码", { exact: true }).fill("Campus123!");
   await page.getByRole("button", { name: "登录", exact: true }).click();
   await expect(page).toHaveURL(/profile/);
-  await page.getByRole("button", { name: "退出" }).click();
+  await page.locator(".account button").click();
+  await page.getByText("切换账号", { exact: true }).click();
   await expect(page).toHaveURL(/login/);
 });
 test("画像保存与刷新回显", async ({ page }) => {

@@ -113,6 +113,7 @@ test("答辩链路 02：检索、画像、矩阵、推荐、邀请、接受与�
   // 6. 团队矩阵与缺口
   await page.getByRole("link", { name: "我的团队" }).click();
   await expect(page).toHaveURL(new RegExp(`teams/${teamId}$`));
+  await page.getByRole("tab", { name: "能力分析" }).click();
   await expect(page.getByText("能力矩阵")).toBeVisible();
   await expect(page.getByText(/缺口\s*60/).first()).toBeVisible();
 
@@ -137,7 +138,8 @@ test("答辩链路 02：检索、画像、矩阵、推荐、邀请、接受与�
   const candidate = await apiLogin(request, "rec_candidate");
 
   // 9. 候选人通过邀请收件箱 UI 接受邀请
-  await page.getByRole("button", { name: "退出" }).click();
+  await page.locator(".account button").click();
+  await page.getByText("切换账号", { exact: true }).click();
   await page.getByLabel("用户名").fill("rec_candidate");
   await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByRole("button", { name: "登录", exact: true }).click();
@@ -148,6 +150,7 @@ test("答辩链路 02：检索、画像、矩阵、推荐、邀请、接受与�
   // 10. 能力重算：候选人出现在成员列表，缺口收敛
   await page.getByRole("link", { name: "我的团队" }).click();
   await expect(page).toHaveURL(new RegExp(`teams/${teamId}$`));
+  await page.getByRole("tab", { name: "能力分析" }).click();
   await expect(
     page.getByText("rec_candidate", { exact: true }).first(),
   ).toBeVisible();
