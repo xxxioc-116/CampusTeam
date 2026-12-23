@@ -31,7 +31,9 @@ async function review(application, action) {
       method: "POST",
       body: { action },
     });
-    ElMessage.success(action === "accept" ? "已通过入队申请" : "已拒绝入队申请");
+    ElMessage.success(
+      action === "accept" ? "已通过入队申请" : "已拒绝入队申请",
+    );
     emit("reviewed");
   } catch (e) {
     ElMessage.error(e.message);
@@ -75,12 +77,14 @@ onMounted(load);
               size="small"
               :disabled="reviewing !== null"
               @click="review(row, 'accept')"
-            >通过</el-button>
+              >通过</el-button
+            >
             <el-button
               size="small"
               :disabled="reviewing !== null"
               @click="review(row, 'reject')"
-            >拒绝</el-button>
+              >拒绝</el-button
+            >
           </template>
         </el-table-column>
       </el-table>
