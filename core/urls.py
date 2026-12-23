@@ -18,6 +18,7 @@ from .views import (
     ProjectViewSet,
     RegisterView,
     ReceivedInvitationListView,
+    TeamApplicationListView,
     TeamInvitationView,
     health,
 )
@@ -40,6 +41,7 @@ urlpatterns = [
     path("teams/<int:pk>/health", TeamHealthView.as_view()),
     path("teams/<int:pk>/chat", TeamChatView.as_view()),
     path("applications/<int:pk>/transition", ApplicationTransitionView.as_view()),
+    path("teams/<int:pk>/applications", TeamApplicationListView.as_view()),
     path("teams/<int:pk>/invitations", TeamInvitationView.as_view()),
     path("invitations", ReceivedInvitationListView.as_view()),
     path("invitations/<int:pk>/transition", InvitationTransitionView.as_view()),

@@ -80,10 +80,18 @@ class ApiTestCase(TestCase):
         duplicate = self.client.post(f"/api/v1/projects/{project.id}/applications", {}, format="json")
         self.assertEqual(duplicate.status_code, 409)
         app_id = first.data["id"]
+        inbox_url = f"/api/v1/teams/{project.team.id}/applications"
+        self.assertEqual(self.client.get(inbox_url).status_code, 403)
         self.auth(self.owner)
+        inbox = self.client.get(inbox_url)
+        self.assertEqual(inbox.status_code, 200)
+        self.assertEqual([row["id"] for row in inbox.data], [app_id])
+        self.assertEqual(inbox.data[0]["applicant"]["username"], self.student.username)
+        self.assertEqual(inbox.data[0]["message"], "申请加入")
         accepted = self.client.post(f"/api/v1/applications/{app_id}/transition", {"action": "accept"}, format="json")
         self.assertEqual(accepted.status_code, 200)
         self.assertTrue(TeamMember.objects.filter(team=project.team, user=self.student).exists())
+        self.assertEqual(self.client.get(inbox_url).data, [])
         repeat = self.client.post(f"/api/v1/applications/{app_id}/transition", {"action": "accept"}, format="json")
         self.assertEqual(repeat.status_code, 400)
 

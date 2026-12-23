@@ -115,6 +115,20 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return Response(ApplicationSerializer(application).data, status=status.HTTP_201_CREATED)
 
 
+class TeamApplicationListView(generics.ListAPIView):
+    serializer_class = ApplicationSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        team = generics.get_object_or_404(Team.objects.select_related("project"), pk=self.kwargs["pk"])
+        user = self.request.user
+        if team.project.owner_id != user.id:
+            raise PermissionDenied("仅项目负责人可以查看入队申请")
+        return Application.objects.filter(
+            project_id=team.project_id, status=RequestStatus.PENDING
+        ).select_related("applicant").order_by("created_at", "pk")
+
+
 class ApplicationTransitionView(generics.GenericAPIView):
     serializer_class = StatusTransitionSerializer
 
