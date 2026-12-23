@@ -16,6 +16,7 @@ test("真实画像、推荐、邀请接受与团队能力重算 #27", async ({ p
   await expect(page.getByLabel("个人简介")).toHaveValue("真实后端持久化联调");
   await page.getByRole("link", { name: "我的团队" }).click();
   await expect(page).toHaveURL(/teams\/\d+$/);
+  await page.getByRole("tab", { name: "能力分析" }).click();
   const teamId = /teams\/(\d+)/.exec(page.url())[1];
   await expect(page.getByText("缺口 60", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "查看互补队友推荐 →" }).click();
@@ -35,7 +36,8 @@ test("真实画像、推荐、邀请接受与团队能力重算 #27", async ({ p
   await expect(
     page.getByRole("button", { name: "已邀请", exact: true }).first(),
   ).toBeDisabled();
-  await page.getByRole("button", { name: "退出" }).click();
+  await page.locator(".account button").click();
+  await page.getByText("切换账号", { exact: true }).click();
   await page.getByLabel("用户名").fill("rec_candidate");
   await page.getByLabel("密码", { exact: true }).fill(password);
   await page.getByRole("button", { name: "登录", exact: true }).click();
@@ -45,6 +47,7 @@ test("真实画像、推荐、邀请接受与团队能力重算 #27", async ({ p
   await expect(page.getByText("该邀请已处理，不能重复操作。")).toBeVisible();
   await page.getByRole("link", { name: "我的团队" }).click();
   await expect(page).toHaveURL(new RegExp(`teams/${teamId}$`));
+  await page.getByRole("tab", { name: "能力分析" }).click();
   await expect(page.getByText("目前没有能力缺口")).toBeVisible();
   await expect(
     page.getByRole("cell", { name: "rec_candidate", exact: true }),

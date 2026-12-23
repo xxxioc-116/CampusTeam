@@ -124,6 +124,7 @@ class TeamMatrixView(GenericAPIView):
         team = team_for(request, pk)
         members = member_profiles(team)
         return Response(dict(team_name=team.project.title, dimensions=DIMENSIONS,
+                             can_review_applications=team.project.owner_id == request.user.id,
                              current=[v * 100 for v in aggregate(members)],
                              required=requirement_for(team)["abilities"],
                              members=[dict(id=p.id, display_name=p.display_name,

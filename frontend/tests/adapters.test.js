@@ -163,3 +163,24 @@ describe("角色与登录态兼容", () => {
     expect(() => setSession({ user: { id: 1 } })).toThrow("令牌");
   });
 });
+
+it("项目发布响应保留团队编号和成员入口", () => {
+  const project = adaptResponse(
+    "/projects",
+    {
+      id: 3,
+      title: "新项目",
+      project_type: "course",
+      max_members: 4,
+      team_id: 7,
+      can_view_team: true,
+    },
+    { method: "POST" },
+  );
+  expect(project).toMatchObject({
+    id: 3,
+    team_id: 7,
+    can_view_team: true,
+    capacity: 4,
+  });
+});

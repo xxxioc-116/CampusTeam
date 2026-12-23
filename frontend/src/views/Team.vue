@@ -1,11 +1,14 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
-import { api } from "../api/index.js";
+import { api, isDemo } from "../api/index.js";
+import TeamChat from "../components/TeamChat.vue";
+import TeamApplications from "../components/TeamApplications.vue";
 import { bounded } from "../domain/capabilities.js";
 import RadarChart from "../components/RadarChart.vue";
 import AsyncState from "../components/AsyncState.vue";
 const route = useRoute(),
+  activeTab = ref(isDemo ? "analysis" : "chat"),
   matrix = ref(null),
   gaps = ref([]),
   loading = ref(true),
@@ -30,11 +33,26 @@ onMounted(load);
 </script>
 <template>
   <div class="page-heading">
-    <p class="eyebrow">TEAM INSIGHTS</p>
-    <h1>团队能力分析</h1>
-    <p>结合当前能力与项目需求，识别下一位伙伴应补齐的方向。</p>
+    <h1>{{ matrix?.team_name || "我的团队" }}</h1>
   </div>
+  <el-tabs v-if="!isDemo" v-model="activeTab" aria-label="团队功能">
+    <el-tab-pane label="团队聊天" name="chat" />
+    <el-tab-pane
+      v-if="matrix?.can_review_applications"
+      label="入队申请"
+      name="applications"
+    />
+    <el-tab-pane label="能力分析" name="analysis" />
+  </el-tabs>
+  <TeamChat v-if="activeTab === 'chat'" :team-id="route.params.id" />
+  <TeamApplications
+    v-if="activeTab === 'applications' && matrix?.can_review_applications"
+    :key="route.params.id"
+    :team-id="route.params.id"
+    @reviewed="load"
+  />
   <AsyncState
+    v-if="activeTab === 'analysis'"
     :loading="loading"
     :error="error"
     :empty="!matrix?.dimensions?.length"

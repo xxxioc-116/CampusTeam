@@ -143,6 +143,7 @@ export function adaptResponse(path, data, options = {}) {
   }
 
   if (pathname === "/projects") {
+    if (options.method === "POST") return normalizeProject(data);
     const results = Array.isArray(data) ? data : data.results || [];
     return {
       count: Array.isArray(data)

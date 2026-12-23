@@ -2,13 +2,15 @@ from django.contrib.auth import authenticate
 from django.db import transaction
 from rest_framework import serializers
 
-from .models import Application, Invitation, Project, RequestStatus, Team, TeamMember, User
+from .models import Application, Invitation, Project, RecommendationRequirement, RequestStatus, Team, TeamMember, User
 
 
 class UserSerializer(serializers.ModelSerializer):
     team_id = serializers.SerializerMethodField()
 
     def get_team_id(self, user):
+        if hasattr(user, "ordered_memberships"):
+            return next((member.team_id for member in user.ordered_memberships), None)
         return user.team_memberships.order_by("team_id").values_list("team_id", flat=True).first()
 
     class Meta:
@@ -42,10 +44,12 @@ class LoginSerializer(serializers.Serializer):
 
 class ProjectSerializer(serializers.ModelSerializer):
     owner = UserSerializer(read_only=True)
+    team_id = serializers.IntegerField(source="team.id", read_only=True, default=None)
+    can_view_team = serializers.BooleanField(read_only=True, default=False)
 
     class Meta:
         model = Project
-        fields = ["id", "owner", "title", "description", "project_type", "status", "max_members", "created_at", "updated_at"]
+        fields = ["id", "owner", "title", "description", "project_type", "status", "max_members", "created_at", "updated_at", "team_id", "can_view_team"]
         read_only_fields = ["id", "owner", "created_at", "updated_at"]
 
     @transaction.atomic
@@ -54,9 +58,11 @@ class ProjectSerializer(serializers.ModelSerializer):
         project = Project.objects.create(owner=owner, **validated_data)
         team = Team.objects.create(project=project, leader=owner)
         TeamMember.objects.create(team=team, user=owner)
+        RecommendationRequirement.objects.create(team=team, abilities=[60] * 5)
         if owner.role == User.Role.STUDENT:
             owner.role = User.Role.LEADER
             owner.save(update_fields=["role"])
+        project.can_view_team = True
         return project
 
 

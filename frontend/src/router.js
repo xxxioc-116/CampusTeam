@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import { auth, clearSession, permissionDecision } from "./auth.js";
 import { api } from "./api/index.js";
 const Login = () => import("./views/Login.vue");
+const Account = () => import("./views/Account.vue");
 const Profile = () => import("./views/Profile.vue");
 const Projects = () => import("./views/Projects.vue");
 const Team = () => import("./views/Team.vue");
@@ -16,6 +17,8 @@ export function makeRouter(history = createWebHistory()) {
       { path: "/login", component: Login, meta: { public: true } },
       { path: "/register", component: Login, meta: { public: true } },
       { path: "/profile", component: Profile },
+      { path: "/account", component: Account },
+      { path: "/forgot-password", component: Account, meta: { public: true } },
       { path: "/projects", component: Projects },
       { path: "/invitations", component: Invitations },
       { path: "/teams/:id", component: Team },

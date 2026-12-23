@@ -1,0 +1,5521 @@
+{
+  "users": [
+    {
+      "username": "show_lead_c44f86_01",
+      "display_name": "沈队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_02",
+      "display_name": "唐队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_03",
+      "display_name": "顾队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_04",
+      "display_name": "罗队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_05",
+      "display_name": "方队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_06",
+      "display_name": "许队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_07",
+      "display_name": "蒋队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_08",
+      "display_name": "何队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_09",
+      "display_name": "周队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_10",
+      "display_name": "邱队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_11",
+      "display_name": "陆队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_lead_c44f86_12",
+      "display_name": "程队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_01",
+      "display_name": "林队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_02",
+      "display_name": "苏队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_03",
+      "display_name": "方队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_04",
+      "display_name": "周队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_05",
+      "display_name": "陈队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_06",
+      "display_name": "梁队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_07",
+      "display_name": "唐队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_08",
+      "display_name": "许队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_09",
+      "display_name": "叶队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_10",
+      "display_name": "郑队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_11",
+      "display_name": "陆队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_12",
+      "display_name": "韩队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_13",
+      "display_name": "蒋队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_14",
+      "display_name": "程队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_15",
+      "display_name": "沈队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_16",
+      "display_name": "宋队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_17",
+      "display_name": "赵队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_18",
+      "display_name": "袁队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_19",
+      "display_name": "彭队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_20",
+      "display_name": "顾队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_21",
+      "display_name": "邱队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_22",
+      "display_name": "何队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_23",
+      "display_name": "罗队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_24",
+      "display_name": "姜队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_25",
+      "display_name": "潘队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_26",
+      "display_name": "谢队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_27",
+      "display_name": "孟队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_28",
+      "display_name": "谭队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_29",
+      "display_name": "邓队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_30",
+      "display_name": "薛队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_31",
+      "display_name": "夏队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_32",
+      "display_name": "汪队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_33",
+      "display_name": "高队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_34",
+      "display_name": "白队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_35",
+      "display_name": "姚队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_36",
+      "display_name": "吕队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_37",
+      "display_name": "钟队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_38",
+      "display_name": "余队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_39",
+      "display_name": "陶队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_40",
+      "display_name": "任队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_41",
+      "display_name": "杜队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_42",
+      "display_name": "秦队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_43",
+      "display_name": "金队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_44",
+      "display_name": "贺队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_45",
+      "display_name": "齐队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_46",
+      "display_name": "曾队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_47",
+      "display_name": "马队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_lead_48",
+      "display_name": "孙队长（演示）",
+      "role": "leader",
+      "profile": null
+    },
+    {
+      "username": "show_more_stu_001",
+      "display_name": "林安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          33,
+          91,
+          59,
+          72,
+          42
+        ],
+        "skills": [
+          "统计分析",
+          "SPSS"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责清洗问卷并做分组比较。",
+        "bio": "23级统计学。在专业课程作业中负责清洗问卷并做分组比较。希望承担统计分析相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_002",
+      "display_name": "韩宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          36,
+          86,
+          62,
+          75,
+          45
+        ],
+        "skills": [
+          "SPSS",
+          "Excel"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责清洗问卷并做分组比较。",
+        "bio": "24级统计学。参加学院项目练习，主要负责清洗问卷并做分组比较。希望承担SPSS相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_003",
+      "display_name": "罗然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          39,
+          81,
+          65,
+          35,
+          48
+        ],
+        "skills": [
+          "Excel",
+          "统计分析"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试清洗问卷并做分组比较，习惯保留过程记录。",
+        "bio": "25级统计学。在社团小组协作中尝试清洗问卷并做分组比较，习惯保留过程记录。希望承担Excel相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_004",
+      "display_name": "白言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          42,
+          75,
+          68,
+          38,
+          51
+        ],
+        "skills": [
+          "统计分析",
+          "SPSS"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试清洗问卷并做分组比较，愿意从基础任务做起。",
+        "bio": "26级统计学。做过一轮自学练习，尝试清洗问卷并做分组比较，愿意从基础任务做起。希望承担统计分析相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_005",
+      "display_name": "许安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          91,
+          53,
+          66,
+          36,
+          49
+        ],
+        "skills": [
+          "Python",
+          "OpenCV"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责调试图像识别模型并整理误判样例。",
+        "bio": "23级计算机科学与技术。在专业课程作业中负责调试图像识别模型并整理误判样例。希望承担Python相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_006",
+      "display_name": "彭宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          86,
+          56,
+          69,
+          39,
+          52
+        ],
+        "skills": [
+          "OpenCV",
+          "机器视觉"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责调试图像识别模型并整理误判样例。",
+        "bio": "24级计算机科学与技术。参加学院项目练习，主要负责调试图像识别模型并整理误判样例。希望承担OpenCV相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_007",
+      "display_name": "薛然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          81,
+          59,
+          72,
+          42,
+          55
+        ],
+        "skills": [
+          "机器视觉",
+          "Python"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试调试图像识别模型并整理误判样例，习惯保留过程记录。",
+        "bio": "25级计算机科学与技术。在社团小组协作中尝试调试图像识别模型并整理误判样例，习惯保留过程记录。希望承担机器视觉相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_008",
+      "display_name": "杜言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          62,
+          75,
+          45,
+          58
+        ],
+        "skills": [
+          "Python",
+          "OpenCV"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试调试图像识别模型并整理误判样例，愿意从基础任务做起。",
+        "bio": "26级计算机科学与技术。做过一轮自学练习，尝试调试图像识别模型并整理误判样例，愿意从基础任务做起。希望承担Python相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_009",
+      "display_name": "沈安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          91,
+          60,
+          73,
+          43,
+          56
+        ],
+        "skills": [
+          "Django",
+          "SQL"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责实现预约接口和数据库约束。",
+        "bio": "23级软件工程。在专业课程作业中负责实现预约接口和数据库约束。希望承担Django相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_010",
+      "display_name": "谢宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          86,
+          63,
+          33,
+          46,
+          59
+        ],
+        "skills": [
+          "SQL",
+          "接口联调"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责实现预约接口和数据库约束。",
+        "bio": "24级软件工程。参加学院项目练习，主要负责实现预约接口和数据库约束。希望承担SQL相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_011",
+      "display_name": "钟然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          81,
+          66,
+          36,
+          49,
+          62
+        ],
+        "skills": [
+          "接口联调",
+          "Django"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试实现预约接口和数据库约束，习惯保留过程记录。",
+        "bio": "25级软件工程。在社团小组协作中尝试实现预约接口和数据库约束，习惯保留过程记录。希望承担接口联调相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_012",
+      "display_name": "孙言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          69,
+          39,
+          52,
+          65
+        ],
+        "skills": [
+          "Django",
+          "SQL"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试实现预约接口和数据库约束，愿意从基础任务做起。",
+        "bio": "26级软件工程。做过一轮自学练习，尝试实现预约接口和数据库约束，愿意从基础任务做起。希望承担Django相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_013",
+      "display_name": "何安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          91,
+          67,
+          37,
+          50,
+          63
+        ],
+        "skills": [
+          "Vue",
+          "软件测试"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责制作管理看板并整理边界用例。",
+        "bio": "23级信息管理与信息系统。在专业课程作业中负责制作管理看板并整理边界用例。希望承担Vue相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_014",
+      "display_name": "高宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          86,
+          70,
+          40,
+          53,
+          66
+        ],
+        "skills": [
+          "软件测试",
+          "数据可视化"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责制作管理看板并整理边界用例。",
+        "bio": "24级信息管理与信息系统。参加学院项目练习，主要负责制作管理看板并整理边界用例。希望承担软件测试相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_015",
+      "display_name": "贺然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          81,
+          73,
+          43,
+          56,
+          69
+        ],
+        "skills": [
+          "数据可视化",
+          "Vue"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试制作管理看板并整理边界用例，习惯保留过程记录。",
+        "bio": "25级信息管理与信息系统。在社团小组协作中尝试制作管理看板并整理边界用例，习惯保留过程记录。希望承担数据可视化相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_016",
+      "display_name": "唐言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          33,
+          46,
+          59,
+          72
+        ],
+        "skills": [
+          "Vue",
+          "软件测试"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试制作管理看板并整理边界用例，愿意从基础任务做起。",
+        "bio": "26级信息管理与信息系统。做过一轮自学练习，尝试制作管理看板并整理边界用例，愿意从基础任务做起。希望承担Vue相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_017",
+      "display_name": "邓安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          61,
+          91,
+          44,
+          57,
+          70
+        ],
+        "skills": [
+          "优化建模",
+          "时间序列"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责实现调度模型和敏感性检验。",
+        "bio": "23级数学与应用数学。在专业课程作业中负责实现调度模型和敏感性检验。希望承担优化建模相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_018",
+      "display_name": "任宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          64,
+          86,
+          47,
+          60,
+          73
+        ],
+        "skills": [
+          "时间序列",
+          "论文写作"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责实现调度模型和敏感性检验。",
+        "bio": "24级数学与应用数学。参加学院项目练习，主要负责实现调度模型和敏感性检验。希望承担时间序列相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_019",
+      "display_name": "方然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          67,
+          81,
+          50,
+          63,
+          33
+        ],
+        "skills": [
+          "论文写作",
+          "优化建模"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试实现调度模型和敏感性检验，习惯保留过程记录。",
+        "bio": "25级数学与应用数学。在社团小组协作中尝试实现调度模型和敏感性检验，习惯保留过程记录。希望承担论文写作相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_020",
+      "display_name": "程言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          70,
+          75,
+          53,
+          66,
+          36
+        ],
+        "skills": [
+          "优化建模",
+          "时间序列"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试实现调度模型和敏感性检验，愿意从基础任务做起。",
+        "bio": "26级数学与应用数学。做过一轮自学练习，尝试实现调度模型和敏感性检验，愿意从基础任务做起。希望承担优化建模相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_021",
+      "display_name": "吕安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          68,
+          91,
+          51,
+          64,
+          34
+        ],
+        "skills": [
+          "GIS",
+          "Python"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责处理栅格并制作分布地图。",
+        "bio": "23级地理信息科学。在专业课程作业中负责处理栅格并制作分布地图。希望承担GIS相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_022",
+      "display_name": "马宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          71,
+          86,
+          54,
+          67,
+          37
+        ],
+        "skills": [
+          "Python",
+          "数据可视化"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责处理栅格并制作分布地图。",
+        "bio": "24级地理信息科学。参加学院项目练习，主要负责处理栅格并制作分布地图。希望承担Python相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_023",
+      "display_name": "郑然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          74,
+          81,
+          57,
+          70,
+          40
+        ],
+        "skills": [
+          "数据可视化",
+          "GIS"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试处理栅格并制作分布地图，习惯保留过程记录。",
+        "bio": "25级地理信息科学。在社团小组协作中尝试处理栅格并制作分布地图，习惯保留过程记录。希望承担数据可视化相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_024",
+      "display_name": "邱言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          34,
+          75,
+          60,
+          73,
+          43
+        ],
+        "skills": [
+          "GIS",
+          "Python"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试处理栅格并制作分布地图，愿意从基础任务做起。",
+        "bio": "26级地理信息科学。做过一轮自学练习，尝试处理栅格并制作分布地图，愿意从基础任务做起。希望承担GIS相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_025",
+      "display_name": "金安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          45,
+          58,
+          91,
+          41
+        ],
+        "skills": [
+          "内容策划",
+          "新媒体运营"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责制作选题表并复盘内容数据。",
+        "bio": "23级市场营销。在专业课程作业中负责制作选题表并复盘内容数据。希望承担内容策划相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_026",
+      "display_name": "梁宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          35,
+          48,
+          61,
+          86,
+          44
+        ],
+        "skills": [
+          "新媒体运营",
+          "市场调研"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责制作选题表并复盘内容数据。",
+        "bio": "24级市场营销。参加学院项目练习，主要负责制作选题表并复盘内容数据。希望承担新媒体运营相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_027",
+      "display_name": "赵然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          38,
+          51,
+          64,
+          81,
+          47
+        ],
+        "skills": [
+          "市场调研",
+          "内容策划"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试制作选题表并复盘内容数据，习惯保留过程记录。",
+        "bio": "25级市场营销。在社团小组协作中尝试制作选题表并复盘内容数据，习惯保留过程记录。希望承担市场调研相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_028",
+      "display_name": "谭言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          41,
+          54,
+          67,
+          75,
+          50
+        ],
+        "skills": [
+          "内容策划",
+          "新媒体运营"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试制作选题表并复盘内容数据，愿意从基础任务做起。",
+        "bio": "26级市场营销。做过一轮自学练习，尝试制作选题表并复盘内容数据，愿意从基础任务做起。希望承担内容策划相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_029",
+      "display_name": "苏安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          39,
+          52,
+          65,
+          35,
+          91
+        ],
+        "skills": [
+          "项目管理",
+          "运营策划"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责安排分工并制作阶段汇报。",
+        "bio": "23级工商管理。在专业课程作业中负责安排分工并制作阶段汇报。希望承担项目管理相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_030",
+      "display_name": "蒋宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          42,
+          55,
+          68,
+          38,
+          86
+        ],
+        "skills": [
+          "运营策划",
+          "路演答辩"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责安排分工并制作阶段汇报。",
+        "bio": "24级工商管理。参加学院项目练习，主要负责安排分工并制作阶段汇报。希望承担运营策划相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_031",
+      "display_name": "姜然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          45,
+          58,
+          71,
+          41,
+          81
+        ],
+        "skills": [
+          "路演答辩",
+          "项目管理"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试安排分工并制作阶段汇报，习惯保留过程记录。",
+        "bio": "25级工商管理。在社团小组协作中尝试安排分工并制作阶段汇报，习惯保留过程记录。希望承担路演答辩相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_032",
+      "display_name": "姚言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          48,
+          61,
+          74,
+          44,
+          75
+        ],
+        "skills": [
+          "项目管理",
+          "运营策划"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试安排分工并制作阶段汇报，愿意从基础任务做起。",
+        "bio": "26级工商管理。做过一轮自学练习，尝试安排分工并制作阶段汇报，愿意从基础任务做起。希望承担项目管理相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_033",
+      "display_name": "叶安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          46,
+          91,
+          72,
+          42,
+          55
+        ],
+        "skills": [
+          "财务分析",
+          "Excel"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责测算成本并比较三种方案。",
+        "bio": "23级经济学。在专业课程作业中负责测算成本并比较三种方案。希望承担财务分析相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_034",
+      "display_name": "顾宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          49,
+          86,
+          75,
+          45,
+          58
+        ],
+        "skills": [
+          "Excel",
+          "报告写作"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责测算成本并比较三种方案。",
+        "bio": "24级经济学。参加学院项目练习，主要负责测算成本并比较三种方案。希望承担Excel相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_035",
+      "display_name": "夏然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          52,
+          81,
+          35,
+          48,
+          61
+        ],
+        "skills": [
+          "报告写作",
+          "财务分析"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试测算成本并比较三种方案，习惯保留过程记录。",
+        "bio": "25级经济学。在社团小组协作中尝试测算成本并比较三种方案，习惯保留过程记录。希望承担报告写作相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_036",
+      "display_name": "秦言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          55,
+          75,
+          38,
+          51,
+          64
+        ],
+        "skills": [
+          "财务分析",
+          "Excel"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试测算成本并比较三种方案，愿意从基础任务做起。",
+        "bio": "26级经济学。做过一轮自学练习，尝试测算成本并比较三种方案，愿意从基础任务做起。希望承担财务分析相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_037",
+      "display_name": "宋安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          53,
+          66,
+          36,
+          91,
+          62
+        ],
+        "skills": [
+          "电商运营",
+          "商务英语"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责整理商品页和转化指标。",
+        "bio": "23级电子商务。在专业课程作业中负责整理商品页和转化指标。希望承担电商运营相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_038",
+      "display_name": "孟宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          56,
+          69,
+          39,
+          86,
+          65
+        ],
+        "skills": [
+          "商务英语",
+          "视觉设计"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责整理商品页和转化指标。",
+        "bio": "24级电子商务。参加学院项目练习，主要负责整理商品页和转化指标。希望承担商务英语相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_039",
+      "display_name": "余然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          59,
+          72,
+          42,
+          81,
+          68
+        ],
+        "skills": [
+          "视觉设计",
+          "电商运营"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试整理商品页和转化指标，习惯保留过程记录。",
+        "bio": "25级电子商务。在社团小组协作中尝试整理商品页和转化指标，习惯保留过程记录。希望承担视觉设计相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_040",
+      "display_name": "林言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          62,
+          75,
+          45,
+          75,
+          71
+        ],
+        "skills": [
+          "电商运营",
+          "商务英语"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试整理商品页和转化指标，愿意从基础任务做起。",
+        "bio": "26级电子商务。做过一轮自学练习，尝试整理商品页和转化指标，愿意从基础任务做起。希望承担电商运营相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_041",
+      "display_name": "罗安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          60,
+          73,
+          91,
+          56,
+          69
+        ],
+        "skills": [
+          "视觉设计",
+          "平面设计"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责完成海报、包装或提案页面。",
+        "bio": "23级视觉传达设计。在专业课程作业中负责完成海报、包装或提案页面。希望承担视觉设计相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_042",
+      "display_name": "白宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          63,
+          33,
+          86,
+          59,
+          72
+        ],
+        "skills": [
+          "平面设计",
+          "插画"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责完成海报、包装或提案页面。",
+        "bio": "24级视觉传达设计。参加学院项目练习，主要负责完成海报、包装或提案页面。希望承担平面设计相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_043",
+      "display_name": "齐然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          66,
+          36,
+          81,
+          62,
+          75
+        ],
+        "skills": [
+          "插画",
+          "视觉设计"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试完成海报、包装或提案页面，习惯保留过程记录。",
+        "bio": "25级视觉传达设计。在社团小组协作中尝试完成海报、包装或提案页面，习惯保留过程记录。希望承担插画相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_044",
+      "display_name": "许言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          69,
+          39,
+          75,
+          65,
+          35
+        ],
+        "skills": [
+          "视觉设计",
+          "平面设计"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试完成海报、包装或提案页面，愿意从基础任务做起。",
+        "bio": "26级视觉传达设计。做过一轮自学练习，尝试完成海报、包装或提案页面，愿意从基础任务做起。希望承担视觉设计相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_045",
+      "display_name": "薛安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          67,
+          37,
+          91,
+          63,
+          33
+        ],
+        "skills": [
+          "工业设计",
+          "产品设计"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责制作零件模型与装配草图。",
+        "bio": "23级工业设计。在专业课程作业中负责制作零件模型与装配草图。希望承担工业设计相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_046",
+      "display_name": "杜宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          70,
+          40,
+          86,
+          66,
+          36
+        ],
+        "skills": [
+          "产品设计",
+          "SolidWorks"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责制作零件模型与装配草图。",
+        "bio": "24级工业设计。参加学院项目练习，主要负责制作零件模型与装配草图。希望承担产品设计相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_047",
+      "display_name": "周然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          73,
+          43,
+          81,
+          69,
+          39
+        ],
+        "skills": [
+          "SolidWorks",
+          "工业设计"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试制作零件模型与装配草图，习惯保留过程记录。",
+        "bio": "25级工业设计。在社团小组协作中尝试制作零件模型与装配草图，习惯保留过程记录。希望承担SolidWorks相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_048",
+      "display_name": "沈言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          33,
+          46,
+          75,
+          72,
+          42
+        ],
+        "skills": [
+          "工业设计",
+          "产品设计"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试制作零件模型与装配草图，愿意从基础任务做起。",
+        "bio": "26级工业设计。做过一轮自学练习，尝试制作零件模型与装配草图，愿意从基础任务做起。希望承担工业设计相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_049",
+      "display_name": "钟安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          74,
+          44,
+          91,
+          70,
+          40
+        ],
+        "skills": [
+          "Premiere",
+          "视频剪辑"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责完成短片剪辑和字幕校对。",
+        "bio": "23级数字媒体技术。在专业课程作业中负责完成短片剪辑和字幕校对。希望承担Premiere相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_050",
+      "display_name": "孙宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          34,
+          47,
+          86,
+          73,
+          43
+        ],
+        "skills": [
+          "视频剪辑",
+          "音频剪辑"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责完成短片剪辑和字幕校对。",
+        "bio": "24级数字媒体技术。参加学院项目练习，主要负责完成短片剪辑和字幕校对。希望承担视频剪辑相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_051",
+      "display_name": "陆然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          37,
+          50,
+          81,
+          33,
+          46
+        ],
+        "skills": [
+          "音频剪辑",
+          "Premiere"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试完成短片剪辑和字幕校对，习惯保留过程记录。",
+        "bio": "25级数字媒体技术。在社团小组协作中尝试完成短片剪辑和字幕校对，习惯保留过程记录。希望承担音频剪辑相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_052",
+      "display_name": "何言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          40,
+          53,
+          75,
+          36,
+          49
+        ],
+        "skills": [
+          "Premiere",
+          "视频剪辑"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试完成短片剪辑和字幕校对，愿意从基础任务做起。",
+        "bio": "26级数字媒体技术。做过一轮自学练习，尝试完成短片剪辑和字幕校对，愿意从基础任务做起。希望承担Premiere相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_053",
+      "display_name": "贺安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          38,
+          51,
+          64,
+          91,
+          47
+        ],
+        "skills": [
+          "新闻采访",
+          "文案写作"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责拟定采访提纲并核对引语。",
+        "bio": "23级新闻学。在专业课程作业中负责拟定采访提纲并核对引语。希望承担新闻采访相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_054",
+      "display_name": "唐宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          41,
+          54,
+          67,
+          86,
+          50
+        ],
+        "skills": [
+          "文案写作",
+          "编辑校对"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责拟定采访提纲并核对引语。",
+        "bio": "24级新闻学。参加学院项目练习，主要负责拟定采访提纲并核对引语。希望承担文案写作相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_055",
+      "display_name": "袁然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          44,
+          57,
+          70,
+          81,
+          53
+        ],
+        "skills": [
+          "编辑校对",
+          "新闻采访"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试拟定采访提纲并核对引语，习惯保留过程记录。",
+        "bio": "25级新闻学。在社团小组协作中尝试拟定采访提纲并核对引语，习惯保留过程记录。希望承担编辑校对相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_056",
+      "display_name": "邓言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          47,
+          60,
+          73,
+          75,
+          56
+        ],
+        "skills": [
+          "新闻采访",
+          "文案写作"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试拟定采访提纲并核对引语，愿意从基础任务做起。",
+        "bio": "26级新闻学。做过一轮自学练习，尝试拟定采访提纲并核对引语，愿意从基础任务做起。希望承担新闻采访相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_057",
+      "display_name": "方安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          45,
+          58,
+          71,
+          91,
+          54
+        ],
+        "skills": [
+          "路演答辩",
+          "英语口语"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责主持校园活动并参与答辩彩排。",
+        "bio": "23级播音与主持艺术。在专业课程作业中负责主持校园活动并参与答辩彩排。希望承担路演答辩相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_058",
+      "display_name": "程宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          48,
+          61,
+          74,
+          86,
+          57
+        ],
+        "skills": [
+          "英语口语",
+          "播音主持"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责主持校园活动并参与答辩彩排。",
+        "bio": "24级播音与主持艺术。参加学院项目练习，主要负责主持校园活动并参与答辩彩排。希望承担英语口语相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_059",
+      "display_name": "潘然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          51,
+          64,
+          34,
+          81,
+          60
+        ],
+        "skills": [
+          "播音主持",
+          "路演答辩"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试主持校园活动并参与答辩彩排，习惯保留过程记录。",
+        "bio": "25级播音与主持艺术。在社团小组协作中尝试主持校园活动并参与答辩彩排，习惯保留过程记录。希望承担播音主持相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_060",
+      "display_name": "吕言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          54,
+          67,
+          37,
+          75,
+          63
+        ],
+        "skills": [
+          "路演答辩",
+          "英语口语"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试主持校园活动并参与答辩彩排，愿意从基础任务做起。",
+        "bio": "26级播音与主持艺术。做过一轮自学练习，尝试主持校园活动并参与答辩彩排，愿意从基础任务做起。希望承担路演答辩相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_061",
+      "display_name": "郑安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          52,
+          65,
+          35,
+          91,
+          61
+        ],
+        "skills": [
+          "社会调研",
+          "用户访谈"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责编码访谈记录并修订问卷。",
+        "bio": "23级社会学。在专业课程作业中负责编码访谈记录并修订问卷。希望承担社会调研相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_062",
+      "display_name": "邱宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          55,
+          68,
+          38,
+          86,
+          64
+        ],
+        "skills": [
+          "用户访谈",
+          "问卷设计"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责编码访谈记录并修订问卷。",
+        "bio": "24级社会学。参加学院项目练习，主要负责编码访谈记录并修订问卷。希望承担用户访谈相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_063",
+      "display_name": "汪然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          58,
+          71,
+          41,
+          81,
+          67
+        ],
+        "skills": [
+          "问卷设计",
+          "社会调研"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试编码访谈记录并修订问卷，习惯保留过程记录。",
+        "bio": "25级社会学。在社团小组协作中尝试编码访谈记录并修订问卷，习惯保留过程记录。希望承担问卷设计相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_064",
+      "display_name": "金言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          61,
+          74,
+          44,
+          75,
+          70
+        ],
+        "skills": [
+          "社会调研",
+          "用户访谈"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试编码访谈记录并修订问卷，愿意从基础任务做起。",
+        "bio": "26级社会学。做过一轮自学练习，尝试编码访谈记录并修订问卷，愿意从基础任务做起。希望承担社会调研相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_065",
+      "display_name": "赵安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          59,
+          72,
+          42,
+          55,
+          91
+        ],
+        "skills": [
+          "运营策划",
+          "报告写作"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责梳理公共服务触点与试点安排。",
+        "bio": "23级公共事业管理。在专业课程作业中负责梳理公共服务触点与试点安排。希望承担运营策划相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_066",
+      "display_name": "谭宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          62,
+          75,
+          45,
+          58,
+          86
+        ],
+        "skills": [
+          "报告写作",
+          "项目管理"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责梳理公共服务触点与试点安排。",
+        "bio": "24级公共事业管理。参加学院项目练习，主要负责梳理公共服务触点与试点安排。希望承担报告写作相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_067",
+      "display_name": "陶然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          65,
+          35,
+          48,
+          61,
+          81
+        ],
+        "skills": [
+          "项目管理",
+          "运营策划"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试梳理公共服务触点与试点安排，习惯保留过程记录。",
+        "bio": "25级公共事业管理。在社团小组协作中尝试梳理公共服务触点与试点安排，习惯保留过程记录。希望承担项目管理相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_068",
+      "display_name": "苏言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          68,
+          38,
+          51,
+          64,
+          75
+        ],
+        "skills": [
+          "运营策划",
+          "报告写作"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试梳理公共服务触点与试点安排，愿意从基础任务做起。",
+        "bio": "26级公共事业管理。做过一轮自学练习，尝试梳理公共服务触点与试点安排，愿意从基础任务做起。希望承担运营策划相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_069",
+      "display_name": "姜安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          66,
+          36,
+          91,
+          62,
+          75
+        ],
+        "skills": [
+          "机械设计",
+          "结构设计"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责完成装配建模和结构验证。",
+        "bio": "23级机械设计制造及其自动化。在专业课程作业中负责完成装配建模和结构验证。希望承担机械设计相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_070",
+      "display_name": "姚宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          69,
+          39,
+          86,
+          65,
+          35
+        ],
+        "skills": [
+          "结构设计",
+          "SolidWorks"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责完成装配建模和结构验证。",
+        "bio": "24级机械设计制造及其自动化。参加学院项目练习，主要负责完成装配建模和结构验证。希望承担结构设计相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_071",
+      "display_name": "曾然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          72,
+          42,
+          81,
+          68,
+          38
+        ],
+        "skills": [
+          "SolidWorks",
+          "机械设计"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试完成装配建模和结构验证，习惯保留过程记录。",
+        "bio": "25级机械设计制造及其自动化。在社团小组协作中尝试完成装配建模和结构验证，习惯保留过程记录。希望承担SolidWorks相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_072",
+      "display_name": "叶言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          45,
+          75,
+          71,
+          41
+        ],
+        "skills": [
+          "机械设计",
+          "结构设计"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试完成装配建模和结构验证，愿意从基础任务做起。",
+        "bio": "26级机械设计制造及其自动化。做过一轮自学练习，尝试完成装配建模和结构验证，愿意从基础任务做起。希望承担机械设计相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_073",
+      "display_name": "夏安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          91,
+          43,
+          56,
+          69,
+          39
+        ],
+        "skills": [
+          "STM32",
+          "嵌入式开发"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责联调传感器、显示与采样。",
+        "bio": "23级电子信息工程。在专业课程作业中负责联调传感器、显示与采样。希望承担STM32相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_074",
+      "display_name": "秦宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          86,
+          46,
+          59,
+          72,
+          42
+        ],
+        "skills": [
+          "嵌入式开发",
+          "硬件测试"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责联调传感器、显示与采样。",
+        "bio": "24级电子信息工程。参加学院项目练习，主要负责联调传感器、显示与采样。希望承担嵌入式开发相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_075",
+      "display_name": "陈然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          81,
+          49,
+          62,
+          75,
+          45
+        ],
+        "skills": [
+          "硬件测试",
+          "STM32"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试联调传感器、显示与采样，习惯保留过程记录。",
+        "bio": "25级电子信息工程。在社团小组协作中尝试联调传感器、显示与采样，习惯保留过程记录。希望承担硬件测试相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_076",
+      "display_name": "宋言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          75,
+          52,
+          65,
+          35,
+          48
+        ],
+        "skills": [
+          "STM32",
+          "嵌入式开发"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试联调传感器、显示与采样，愿意从基础任务做起。",
+        "bio": "26级电子信息工程。做过一轮自学练习，尝试联调传感器、显示与采样，愿意从基础任务做起。希望承担STM32相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_077",
+      "display_name": "余安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          37,
+          91,
+          63,
+          33,
+          46
+        ],
+        "skills": [
+          "实验设计",
+          "生态调查"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责制定对照采样并记录异常。",
+        "bio": "23级环境工程。在专业课程作业中负责制定对照采样并记录异常。希望承担实验设计相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_078",
+      "display_name": "林宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          40,
+          86,
+          66,
+          36,
+          49
+        ],
+        "skills": [
+          "生态调查",
+          "数据分析"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责制定对照采样并记录异常。",
+        "bio": "24级环境工程。参加学院项目练习，主要负责制定对照采样并记录异常。希望承担生态调查相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_079",
+      "display_name": "韩然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          43,
+          81,
+          69,
+          39,
+          52
+        ],
+        "skills": [
+          "数据分析",
+          "实验设计"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试制定对照采样并记录异常，习惯保留过程记录。",
+        "bio": "25级环境工程。在社团小组协作中尝试制定对照采样并记录异常，习惯保留过程记录。希望承担数据分析相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_080",
+      "display_name": "罗言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          46,
+          75,
+          72,
+          42,
+          55
+        ],
+        "skills": [
+          "实验设计",
+          "生态调查"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试制定对照采样并记录异常，愿意从基础任务做起。",
+        "bio": "26级环境工程。做过一轮自学练习，尝试制定对照采样并记录异常，愿意从基础任务做起。希望承担实验设计相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_081",
+      "display_name": "齐安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          44,
+          57,
+          70,
+          91,
+          53
+        ],
+        "skills": [
+          "翻译",
+          "商务英语"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责整理双语材料并核查表述。",
+        "bio": "23级英语。在专业课程作业中负责整理双语材料并核查表述。希望承担翻译相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_082",
+      "display_name": "许宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          47,
+          60,
+          73,
+          86,
+          56
+        ],
+        "skills": [
+          "商务英语",
+          "资料检索"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责整理双语材料并核查表述。",
+        "bio": "24级英语。参加学院项目练习，主要负责整理双语材料并核查表述。希望承担商务英语相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_083",
+      "display_name": "彭然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          50,
+          63,
+          33,
+          81,
+          59
+        ],
+        "skills": [
+          "资料检索",
+          "翻译"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试整理双语材料并核查表述，习惯保留过程记录。",
+        "bio": "25级英语。在社团小组协作中尝试整理双语材料并核查表述，习惯保留过程记录。希望承担资料检索相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_084",
+      "display_name": "薛言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          53,
+          66,
+          36,
+          75,
+          62
+        ],
+        "skills": [
+          "翻译",
+          "商务英语"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试整理双语材料并核查表述，愿意从基础任务做起。",
+        "bio": "26级英语。做过一轮自学练习，尝试整理双语材料并核查表述，愿意从基础任务做起。希望承担翻译相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_085",
+      "display_name": "周安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          51,
+          64,
+          91,
+          47,
+          60
+        ],
+        "skills": [
+          "教育设计",
+          "交互设计"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责制作交互教案和测试任务。",
+        "bio": "23级教育技术学。在专业课程作业中负责制作交互教案和测试任务。希望承担教育设计相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_086",
+      "display_name": "沈宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          54,
+          67,
+          86,
+          50,
+          63
+        ],
+        "skills": [
+          "交互设计",
+          "Figma"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责制作交互教案和测试任务。",
+        "bio": "24级教育技术学。参加学院项目练习，主要负责制作交互教案和测试任务。希望承担交互设计相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_087",
+      "display_name": "谢然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          57,
+          70,
+          81,
+          53,
+          66
+        ],
+        "skills": [
+          "Figma",
+          "教育设计"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试制作交互教案和测试任务，习惯保留过程记录。",
+        "bio": "25级教育技术学。在社团小组协作中尝试制作交互教案和测试任务，习惯保留过程记录。希望承担Figma相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_088",
+      "display_name": "钟言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          60,
+          73,
+          75,
+          56,
+          69
+        ],
+        "skills": [
+          "教育设计",
+          "交互设计"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试制作交互教案和测试任务，愿意从基础任务做起。",
+        "bio": "26级教育技术学。做过一轮自学练习，尝试制作交互教案和测试任务，愿意从基础任务做起。希望承担教育设计相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_089",
+      "display_name": "陆安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          58,
+          71,
+          41,
+          54,
+          91
+        ],
+        "skills": [
+          "体育活动策划",
+          "用户研究"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责组织活动并收集参与者反馈。",
+        "bio": "23级体育教育。在专业课程作业中负责组织活动并收集参与者反馈。希望承担体育活动策划相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_090",
+      "display_name": "何宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          61,
+          74,
+          44,
+          57,
+          86
+        ],
+        "skills": [
+          "用户研究",
+          "项目管理"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责组织活动并收集参与者反馈。",
+        "bio": "24级体育教育。参加学院项目练习，主要负责组织活动并收集参与者反馈。希望承担用户研究相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_091",
+      "display_name": "高然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          64,
+          34,
+          47,
+          60,
+          81
+        ],
+        "skills": [
+          "项目管理",
+          "体育活动策划"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试组织活动并收集参与者反馈，习惯保留过程记录。",
+        "bio": "25级体育教育。在社团小组协作中尝试组织活动并收集参与者反馈，习惯保留过程记录。希望承担项目管理相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_092",
+      "display_name": "贺言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          67,
+          37,
+          50,
+          63,
+          75
+        ],
+        "skills": [
+          "体育活动策划",
+          "用户研究"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试组织活动并收集参与者反馈，愿意从基础任务做起。",
+        "bio": "26级体育教育。做过一轮自学练习，尝试组织活动并收集参与者反馈，愿意从基础任务做起。希望承担体育活动策划相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_093",
+      "display_name": "袁安同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          65,
+          35,
+          48,
+          91,
+          74
+        ],
+        "skills": [
+          "文化策划",
+          "档案整理"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在专业课程作业中负责整理公共文化材料及讲解词。",
+        "bio": "23级汉语言文学。在专业课程作业中负责整理公共文化材料及讲解词。希望承担文化策划相关任务，每周可投入6小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_094",
+      "display_name": "邓宁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          68,
+          38,
+          51,
+          86,
+          34
+        ],
+        "skills": [
+          "档案整理",
+          "编辑校对"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "积累项目实践",
+        "experience": "参加学院项目练习，主要负责整理公共文化材料及讲解词。",
+        "bio": "24级汉语言文学。参加学院项目练习，主要负责整理公共文化材料及讲解词。希望承担档案整理相关任务，每周可投入5小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_095",
+      "display_name": "任然同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          71,
+          41,
+          54,
+          81,
+          37
+        ],
+        "skills": [
+          "编辑校对",
+          "文化策划"
+        ],
+        "availability": [
+          {
+            "day": 1,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 6,
+            "start": "09:00",
+            "end": "11:00"
+          }
+        ],
+        "goal": "争取竞赛奖项",
+        "experience": "在社团小组协作中尝试整理公共文化材料及讲解词，习惯保留过程记录。",
+        "bio": "25级汉语言文学。在社团小组协作中尝试整理公共文化材料及讲解词，习惯保留过程记录。希望承担编辑校对相关任务，每周可投入4小时。"
+      }
+    },
+    {
+      "username": "show_more_stu_096",
+      "display_name": "方言同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          74,
+          44,
+          57,
+          75,
+          40
+        ],
+        "skills": [
+          "文化策划",
+          "档案整理"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          },
+          {
+            "day": 7,
+            "start": "14:00",
+            "end": "17:00"
+          }
+        ],
+        "goal": "学习提升",
+        "experience": "做过一轮自学练习，尝试整理公共文化材料及讲解词，愿意从基础任务做起。",
+        "bio": "26级汉语言文学。做过一轮自学练习，尝试整理公共文化材料及讲解词，愿意从基础任务做起。希望承担文化策划相关任务，每周可投入3小时。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_01",
+      "display_name": "林同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          52,
+          91,
+          49,
+          70,
+          63
+        ],
+        "skills": [
+          "Excel",
+          "SPSS",
+          "市场调研"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "参与学院消费调研，清洗过300份问卷，独立制作透视表与交叉分析图。想做老字号市场调研或挑战杯数据岗。",
+        "bio": "24级统计学。参与学院消费调研，清洗过300份问卷，独立制作透视表与交叉分析图。想做老字号市场调研或挑战杯数据岗。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_02",
+      "display_name": "梁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          20,
+          35,
+          46,
+          94,
+          68
+        ],
+        "skills": [
+          "路演答辩",
+          "播音主持",
+          "讲稿打磨"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "主持过校园开放日，做过模拟商赛答辩。可打磨讲稿、负责脱稿展示和评委问答，也能录制旁白。",
+        "bio": "25级播音与主持艺术。主持过校园开放日，做过模拟商赛答辩。可打磨讲稿、负责脱稿展示和评委问答，也能录制旁白。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_03",
+      "display_name": "许同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          24,
+          41,
+          93,
+          72,
+          64
+        ],
+        "skills": [
+          "PPT设计",
+          "视觉设计",
+          "Figma"
+        ],
+        "availability": [
+          {
+            "day": 6,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "做过农产品礼盒包装和社团活动视觉，能独立完成品牌提案PPT及图表美化，想找品牌策划队。",
+        "bio": "24级视觉传达设计。做过农产品礼盒包装和社团活动视觉，能独立完成品牌提案PPT及图表美化，想找品牌策划队。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_04",
+      "display_name": "苏同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          58,
+          38,
+          84,
+          67,
+          63
+        ],
+        "skills": [
+          "剪映",
+          "Premiere",
+          "视频剪辑"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "剪过产品展示和校园Vlog，能做字幕、调色及多版本导出，愿意接数字营销或广告短片后期。",
+        "bio": "25级数字媒体技术。剪过产品展示和校园Vlog，能做字幕、调色及多版本导出，愿意接数字营销或广告短片后期。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_05",
+      "display_name": "郑同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          30,
+          63,
+          80,
+          83,
+          78
+        ],
+        "skills": [
+          "内容策划",
+          "短视频脚本",
+          "市场调研"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "做过小红书内容选题与社团活动复盘，能完成内容矩阵、短视频脚本和发布节奏规划。",
+        "bio": "24级市场营销。做过小红书内容选题与社团活动复盘，能完成内容矩阵、短视频脚本和发布节奏规划。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_06",
+      "display_name": "贺同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          87,
+          92,
+          47,
+          64,
+          66
+        ],
+        "skills": [
+          "Python",
+          "数学建模",
+          "数据可视化"
+        ],
+        "availability": [
+          {
+            "day": 6,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "做过物流路径和选址建模练习，能用Python实现优化和敏感性分析，希望担任建模手。",
+        "bio": "24级信息与计算科学。做过物流路径和选址建模练习，能用Python实现优化和敏感性分析，希望担任建模手。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_07",
+      "display_name": "叶同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          22,
+          75,
+          51,
+          87,
+          73
+        ],
+        "skills": [
+          "用户访谈",
+          "问卷设计",
+          "论文写作"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "做过社区半结构访谈与逐字稿编码，愿意承担访谈提纲、调研记录和报告初稿。",
+        "bio": "25级社会学。做过社区半结构访谈与逐字稿编码，愿意承担访谈提纲、调研记录和报告初稿。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_08",
+      "display_name": "白同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          92,
+          59,
+          61,
+          68,
+          66
+        ],
+        "skills": [
+          "STM32",
+          "嵌入式开发",
+          "硬件测试"
+        ],
+        "availability": [
+          {
+            "day": 5,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "完成过STM32温湿度采集课程设计，熟悉串口调试和传感器模块，能参加现场联调。",
+        "bio": "24级电子信息工程。完成过STM32温湿度采集课程设计，熟悉串口调试和传感器模块，能参加现场联调。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_09",
+      "display_name": "齐同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          90,
+          58,
+          77,
+          71,
+          66
+        ],
+        "skills": [
+          "Vue",
+          "地图可视化",
+          "接口联调"
+        ],
+        "availability": [
+          {
+            "day": 3,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "做过Vue地图页面和预约日历，熟悉接口联调，希望承担无障碍地图或课程项目开发。",
+        "bio": "25级软件工程。做过Vue地图页面和预约日历，熟悉接口联调，希望承担无障碍地图或课程项目开发。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_10",
+      "display_name": "姜同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          33,
+          42,
+          82,
+          84,
+          75
+        ],
+        "skills": [
+          "摄影",
+          "分镜",
+          "DaVinci Resolve"
+        ],
+        "availability": [
+          {
+            "day": 6,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "参与过公益短片拍摄，能写分镜、控现场收音并交付短片；周末可以集中外拍。",
+        "bio": "24级网络与新媒体。参与过公益短片拍摄，能写分镜、控现场收音并交付短片；周末可以集中外拍。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_11",
+      "display_name": "潘同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          91,
+          68,
+          61,
+          71,
+          72
+        ],
+        "skills": [
+          "Django",
+          "Python",
+          "软件测试"
+        ],
+        "availability": [
+          {
+            "day": 4,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "写过Django二手书系统，了解状态流转和数据库操作，想参与有真实试点的项目。",
+        "bio": "25级计算机科学与技术。写过Django二手书系统，了解状态流转和数据库操作，想参与有真实试点的项目。"
+      }
+    },
+    {
+      "username": "show_stu_c44f86_12",
+      "display_name": "袁同学（演示）",
+      "role": "student",
+      "profile": {
+        "abilities": [
+          71,
+          68,
+          61,
+          82,
+          85
+        ],
+        "skills": [
+          "软件测试",
+          "接口联调",
+          "项目管理"
+        ],
+        "availability": [
+          {
+            "day": 2,
+            "start": "19:00",
+            "end": "21:00"
+          }
+        ],
+        "goal": "完成参赛作品",
+        "experience": "在课程项目负责接口与用例测试，能整理复现步骤和验收清单，平日晚间稳定参与。",
+        "bio": "25级信息管理。在课程项目负责接口与用例测试，能整理复现步骤和验收清单，平日晚间稳定参与。"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "owner": "show_lead_c44f86_01",
+      "title": "全国高校商业精英挑战赛（品牌策划）｜老字号糕点〔演示〕",
+      "fields": {
+        "description": "指导老师有商赛带队经验，团队已对接老字号糕点商家，正在推进品牌授权。选题聚焦年轻客群和节庆礼盒，目标冲击国奖。招路演答辩、数据分析各1人。答辩负责讲稿、脱稿展示和模拟问答，有主持或辩论经历加分；数据岗整理问卷，用 Excel 透视表和图表提炼客群洞察。24、25级优先，寒假有线上讨论，请提前说明已有赛程。 所需技能：路演答辩、Excel、市场调研。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "路演答辩",
+          "Excel",
+          "市场调研"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_02",
+      "title": "全国高校商业精英挑战赛（品牌策划）｜农业品牌视觉〔演示〕",
+      "fields": {
+        "description": "已有指导老师和有商赛经验的队员，项目选取省级农业龙头企业作为案例，已获授权和业务数据。招视觉设计1人，负责汇报PPT、封面、图表和产品视觉呈现。视传、数媒、新传方向优先，24、25级欢迎报名，可在个人资料中描述代表作品及自己负责的部分。寒假可能线上开会。 所需技能：PPT设计、视觉设计、数据可视化。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "PPT设计",
+          "视觉设计",
+          "数据可视化"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_03",
+      "title": "中国国际大学生创新大赛｜品牌项目招募〔演示〕",
+      "fields": {
+        "description": "已取得品牌授权并确定指导老师，正在把前期品牌调研整理成项目书和展示材料。招美工和答辩手各1名。美工负责PPT、短片剪辑和视觉统一，答辩手负责限时讲解、路演节奏和评委问答。能持续参与排练、及时同步任务进度的同学优先。 所需技能：PPT设计、视频剪辑、路演答辩。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "PPT设计",
+          "视频剪辑",
+          "路演答辩"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_04",
+      "title": "商挑数字营销｜地方伴手礼推广〔演示〕",
+      "fields": {
+        "description": "已有2名队员和指导老师。以地方伴手礼为主题，准备完成品牌物料和两条短视频。招美工1人、剪辑2人。美工负责Logo、包装概念、海报和汇报PPT；剪辑分别负责产品展示与情景种草，熟练剪映或Premiere优先。欢迎在资料中说明年级专业、作品和同期参赛安排。 所需技能：视觉设计、剪映、Premiere。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "视觉设计",
+          "剪映",
+          "Premiere"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_05",
+      "title": "商挑数字营销｜本土品牌新媒体增长〔演示〕",
+      "fields": {
+        "description": "已组建核心成员并确定指导老师。项目围绕本土品牌数字化升级，计划交付社媒方案、短视频样片和转化复盘。招创意策划、视频剪辑、播音出镜各1名，分别负责社媒传播与脚本、素材剪辑包装、口播与配音。希望完整跟进校赛至省赛，多赛并行可提前协商，贡献和分工在组会确认。 所需技能：内容策划、视频剪辑、播音主持。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "内容策划",
+          "视频剪辑",
+          "播音主持"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_06",
+      "title": "全国大学生数学建模竞赛｜公共服务选址〔演示〕",
+      "fields": {
+        "description": "已完成一道设施选址真题的基线练习，准备用公开交通和人口数据练习优化。招建模、论文各1人，负责约束分析与敏感性检验、结果图表与论文整合。计划周末做一次模拟赛。 所需技能：数学建模、Python、论文写作。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "数学建模",
+          "Python",
+          "论文写作"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_07",
+      "title": "挑战杯｜社区长者数字服务调研〔演示〕",
+      "fields": {
+        "description": "已拟好访谈提纲和问卷初稿，准备研究社区长者使用数字公共服务的障碍。招调研执行、统计分析各1人，分别负责访谈编码和问卷数据清洗，最终共同撰写报告。 所需技能：用户访谈、问卷设计、SPSS。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "用户访谈",
+          "问卷设计",
+          "SPSS"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_08",
+      "title": "全国大学生电子设计竞赛｜环境监测终端〔演示〕",
+      "fields": {
+        "description": "已有传感器读数和显示原型。招嵌入式开发和测试各1人，分别负责采集驱动和整机稳定性验证，约每周一次实验室联调。 所需技能：STM32、嵌入式开发、硬件测试。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "STM32",
+          "嵌入式开发",
+          "硬件测试"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_09",
+      "title": "中国大学生计算机设计大赛｜无障碍校园导航〔演示〕",
+      "fields": {
+        "description": "已整理一条教学区路线的坡道和电梯点位。招前端、交互设计各1人，完成路线预览、障碍反馈和大字号界面，验收时走一遍真实路线。 所需技能：Vue、Figma、地图可视化。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "Vue",
+          "Figma",
+          "地图可视化"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_10",
+      "title": "全国大学生广告艺术大赛｜公益短片〔演示〕",
+      "fields": {
+        "description": "已有分镜初稿，主题为减少校园食物浪费。招摄影、后期各1人，负责校园场景拍摄和60秒成片，计划周末集中完成外拍。 所需技能：摄影、分镜、DaVinci Resolve。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "摄影",
+          "分镜",
+          "DaVinci Resolve"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_11",
+      "title": "大创项目｜校园旧物循环平台〔演示〕",
+      "fields": {
+        "description": "已完成宿舍区需求访谈和产品流程草图。招后端与运营各1人，负责物品状态流转、线下试点和使用反馈整理。 所需技能：Django、产品运营、用户调研。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "Django",
+          "产品运营",
+          "用户调研"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_lead_c44f86_12",
+      "title": "软件工程课程项目｜实验室预约看板〔演示〕",
+      "fields": {
+        "description": "已有教室预约流程和交互草稿。招前端、测试各1人，负责预约日历、冲突提示、取消与审核流程验证。每周晚间同步一次。 所需技能：Vue、接口联调、软件测试。有意请完善站内个人资料，再点「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          75,
+          75,
+          80,
+          70
+        ],
+        "skills": [
+          "Vue",
+          "接口联调",
+          "软件测试"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_01",
+      "title": "挑战杯｜社区独居老人助餐服务〔演示〕",
+      "fields": {
+        "description": "已完成两个社区的访谈提纲。现各招1人：社会调研同学负责走访站点并整理访谈；数据分析同学负责分析用餐时段和可达性。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "社会调研",
+          "数据分析"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_02",
+      "title": "挑战杯｜乡村公共图书角利用率〔演示〕",
+      "fields": {
+        "description": "已有图书借阅记录样表。现各招1人：问卷设计同学负责设计村民和志愿者两类问卷；报告写作同学负责比较三种运营方案。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "问卷设计",
+          "报告写作"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_03",
+      "title": "挑战杯｜城市夜间慢行体验〔演示〕",
+      "fields": {
+        "description": "已选定三条样本路线并完成踏勘。现各招1人：GIS同学负责绘制照明与人流分布；用户访谈同学负责记录通勤者夜间步行体验。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "GIS",
+          "用户访谈"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_04",
+      "title": "挑战杯｜社区旧衣回收流程〔演示〕",
+      "fields": {
+        "description": "已梳理投放、分拣和回收流程。现各招1人：社会调研同学负责观察投放点使用情况；产品设计同学负责制作回收指引原型。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "社会调研",
+          "产品设计"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_05",
+      "title": "数字营销赛｜县域茶品牌年轻化〔演示〕",
+      "fields": {
+        "description": "完成品牌审计与竞品账号采样。现各招1人：内容策划同学负责设计两周内容日历；视频剪辑同学负责制作15秒竖屏样片。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "内容策划",
+          "视频剪辑"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_06",
+      "title": "数字营销赛｜城市博物馆夜游〔演示〕",
+      "fields": {
+        "description": "已有用户旅程草图与两版主题文案。现各招1人：用户研究同学负责访谈潜在游客；新媒体运营同学负责设计预热与复盘指标。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "用户研究",
+          "新媒体运营"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_07",
+      "title": "品牌策划赛｜社区面包房联名〔演示〕",
+      "fields": {
+        "description": "已有客群画像与同类品牌包装对照表。现各招1人：视觉设计同学负责设计联名包装与提案PPT；财务分析同学负责测算不同批次成本。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "视觉设计",
+          "财务分析"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_08",
+      "title": "品牌策划赛｜校园咖啡品牌〔演示〕",
+      "fields": {
+        "description": "已整理菜单、价格带和门店观察记录。现各招1人：市场调研同学负责补做价格敏感度访谈；路演答辩同学负责整理三分钟项目陈述。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "市场调研",
+          "路演答辩"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_09",
+      "title": "数学建模｜高校班车排班优化〔演示〕",
+      "fields": {
+        "description": "已有站点、时段和客流的模拟表。现各招1人：优化建模同学负责构建班次与载客约束；Python同学负责实现基线并统计等车时间。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "优化建模",
+          "Python"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_10",
+      "title": "数学建模｜共享单车调度〔演示〕",
+      "fields": {
+        "description": "已清洗公开骑行样例数据。现各招1人：时间序列同学负责比较分时需求预测；论文写作同学负责整理误差与调度约束。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "时间序列",
+          "论文写作"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_11",
+      "title": "数学建模｜雨洪调蓄设施布局〔演示〕",
+      "fields": {
+        "description": "已收集公开降水与高程数据。现各招1人：GIS同学负责处理地形栅格；优化建模同学负责比较选址和覆盖率。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "GIS",
+          "优化建模"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_12",
+      "title": "数学建模｜图书馆座位供需〔演示〕",
+      "fields": {
+        "description": "已有两个楼层的模拟时段记录。现各招1人：统计分析同学负责拟合时段供需；数据可视化同学负责制作热力图和对比图。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "统计分析",
+          "数据可视化"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_13",
+      "title": "市场调查与分析大赛｜学生打印习惯〔演示〕",
+      "fields": {
+        "description": "已试填首轮问卷并发现两处歧义。现各招1人：问卷设计同学负责修订量表与抽样方案；SPSS同学负责做交叉分析和分组比较。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "问卷设计",
+          "SPSS"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_14",
+      "title": "市场调查与分析大赛｜毕业租房决策〔演示〕",
+      "fields": {
+        "description": "已梳理预算、通勤、合租三类因素。现各招1人：用户访谈同学负责核对决策顺序；统计分析同学负责出具分群结果。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "用户访谈",
+          "统计分析"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_15",
+      "title": "市场调查与分析大赛｜校园轻食消费〔演示〕",
+      "fields": {
+        "description": "已有食堂与周边门店的品类表。现各招1人：Excel同学负责整理分价位需求；报告写作同学负责撰写消费动机与产品建议。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "Excel",
+          "报告写作"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_16",
+      "title": "计算机设计大赛｜地方方言互动地图〔演示〕",
+      "fields": {
+        "description": "完成首批口述素材的授权与分类演示。现各招1人：Vue同学负责制作词条与地图交互；音频剪辑同学负责统一音量并切分片段。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "Vue",
+          "音频剪辑"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_17",
+      "title": "计算机设计大赛｜社团物资借用〔演示〕",
+      "fields": {
+        "description": "已画好登记、借出和归还页面。现各招1人：Django同学负责实现借还与库存记录；软件测试同学负责覆盖超期、取消和并发借用。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "Django",
+          "软件测试"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_18",
+      "title": "计算机设计大赛｜校园展览导览〔演示〕",
+      "fields": {
+        "description": "已整理展项、展柜和路线数据。现各招1人：交互设计同学负责制作无障碍导览原型；Vue同学负责接入路线和展项详情。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "交互设计",
+          "Vue"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_19",
+      "title": "计算机设计大赛｜古籍阅读辅助〔演示〕",
+      "fields": {
+        "description": "已录入一批公开版本试读样例。现各招1人：前端开发同学负责实现对照阅读视图；编辑校对同学负责整理标点与异体字注释。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "前端开发",
+          "编辑校对"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_20",
+      "title": "电子设计竞赛｜桌面光照记录仪〔演示〕",
+      "fields": {
+        "description": "已有光照读取和时钟模块样机。现各招1人：STM32同学负责接入数据存储和屏幕；硬件测试同学负责比较长时间采样稳定性。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "STM32",
+          "硬件测试"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_21",
+      "title": "电子设计竞赛｜循迹小车计时〔演示〕",
+      "fields": {
+        "description": "已做底盘和传感器阵列测试。现各招1人：嵌入式开发同学负责调试循迹控制；结构设计同学负责优化安装与维护空间。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "嵌入式开发",
+          "结构设计"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_22",
+      "title": "智能汽车竞赛｜环岛识别小车〔演示〕",
+      "fields": {
+        "description": "已准备小型测试赛道与采样视频。现各招1人：OpenCV同学负责处理环岛线索；硬件测试同学负责记录速度与出界情况。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "OpenCV",
+          "硬件测试"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_23",
+      "title": "机器人大赛｜桌面分拣演示〔演示〕",
+      "fields": {
+        "description": "已打通控制板与机械臂基础动作。现各招1人：机械设计同学负责迭代夹爪；机器视觉同学负责识别颜色和方位。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "机械设计",
+          "机器视觉"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_24",
+      "title": "工程实践与创新能力大赛｜可折叠搬运车〔演示〕",
+      "fields": {
+        "description": "已对比两套折叠结构方案。现各招1人：SolidWorks同学负责完善装配和干涉检查；工业设计同学负责优化把手与收纳体验。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "SolidWorks",
+          "工业设计"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_25",
+      "title": "节能减排大赛｜教学楼待机能耗〔演示〕",
+      "fields": {
+        "description": "已列出设备种类与分时测量计划。现各招1人：实验设计同学负责制定对照采样；数据可视化同学负责展示基线与改进差异。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "实验设计",
+          "数据可视化"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_26",
+      "title": "节能减排大赛｜宿舍节水反馈〔演示〕",
+      "fields": {
+        "description": "已有匿名用量样表和提示卡草图。现各招1人：产品设计同学负责设计反馈方式；统计分析同学负责比较干预前后变化。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "产品设计",
+          "统计分析"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_27",
+      "title": "广告艺术大赛｜图书漂流公益海报〔演示〕",
+      "fields": {
+        "description": "已确定两版主视觉概念。现各招1人：插画同学负责制作主视觉；文案写作同学负责打磨标题与行动提示。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "插画",
+          "文案写作"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_28",
+      "title": "广告艺术大赛｜城市早餐纪录短片〔演示〕",
+      "fields": {
+        "description": "已有摊主访谈提纲和初步分镜。现各招1人：摄影同学负责跟拍早市场景；Premiere同学负责整理素材与输出短片。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "摄影",
+          "Premiere"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_29",
+      "title": "广告艺术大赛｜运动社群品牌传播〔演示〕",
+      "fields": {
+        "description": "已完成主题定位和四类赛场素材样例。现各招1人：平面设计同学负责制作系列招贴；新媒体运营同学负责安排预热和互动环节。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "平面设计",
+          "新媒体运营"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_30",
+      "title": "跨境电商创新创业赛｜竹制收纳用品〔演示〕",
+      "fields": {
+        "description": "已整理目录、尺寸和竞品定价。现各招1人：商务英语同学负责编写英文商品页；电商运营同学负责设计店铺上新与观察指标。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "商务英语",
+          "电商运营"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_31",
+      "title": "跨境电商创新创业赛｜旅行收纳套装〔演示〕",
+      "fields": {
+        "description": "已有模拟产品成本和物流报价表。现各招1人：财务分析同学负责核算不同履约方案；视觉设计同学负责制作商品详情长图。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "财务分析",
+          "视觉设计"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_32",
+      "title": "英语辩论赛｜高校公共议题〔演示〕",
+      "fields": {
+        "description": "已排好校内训练和模拟对局。现各招1人：英语口语同学负责承担二辩或总结；资料检索同学负责整理证据卡与反方回应。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "competition",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "英语口语",
+          "资料检索"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_33",
+      "title": "大学生创新大赛｜可借用实验工具柜〔演示〕",
+      "fields": {
+        "description": "已梳理工具管理流程和借用异常。现各招1人：产品设计同学负责设计借用原型；Django同学负责联调库存与借用状态。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "产品设计",
+          "Django"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_34",
+      "title": "大学生创新大赛｜地方戏曲数字导览〔演示〕",
+      "fields": {
+        "description": "已确定试点展览的内容结构。现各招1人：文化策划同学负责打磨故事线；交互设计同学负责设计分角色导览。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "文化策划",
+          "交互设计"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_35",
+      "title": "大学生创新大赛｜农贸市场临期食材对接〔演示〕",
+      "fields": {
+        "description": "已有商户和食堂双端流程草图。现各招1人：用户访谈同学负责确认交接时段和验收标准；运营策划同学负责设计小规模试点。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "用户访谈",
+          "运营策划"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_36",
+      "title": "大学生创新大赛｜精细化垃圾分类教育〔演示〕",
+      "fields": {
+        "description": "已整理图文题库和活动教案。现各招1人：教育设计同学负责完善游戏关卡教学目标；插画同学负责制作分类卡片。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "教育设计",
+          "插画"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_37",
+      "title": "大创｜校园鸟类观察地图〔演示〕",
+      "fields": {
+        "description": "已整理校园公开观察点和记录字段。现各招1人：生态调查同学负责编制观察规范；GIS同学负责绘制观察分布。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "生态调查",
+          "GIS"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_38",
+      "title": "大创｜地方非遗数字档案〔演示〕",
+      "fields": {
+        "description": "已有访谈转录和影像目录样表。现各招1人：档案整理同学负责建立元数据；摄影同学负责制作工序展示素材。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "档案整理",
+          "摄影"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_39",
+      "title": "大创｜校内体育场地预约体验〔演示〕",
+      "fields": {
+        "description": "已收集匿名访谈反馈并画出现有流程。现各招1人：用户研究同学负责验证主要卡点；Figma同学负责制作预约原型。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "用户研究",
+          "Figma"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_40",
+      "title": "大创｜雨水花园观察记录〔演示〕",
+      "fields": {
+        "description": "已设计降雨前后对照记录表。现各招1人：实验设计同学负责编排采样与复测；Excel同学负责整理数据与异常标记。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "实验设计",
+          "Excel"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_41",
+      "title": "大创｜校园跑步路线安全感调查〔演示〕",
+      "fields": {
+        "description": "已制作样本路线和问卷草案。现各招1人：体育活动策划同学负责组织路线体验；数据分析同学负责汇总时段和路段差异。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "体育活动策划",
+          "数据分析"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_42",
+      "title": "大创｜多语言校园生活手册〔演示〕",
+      "fields": {
+        "description": "已列出交通、食堂与办事主题目录。现各招1人：翻译同学负责编写双语条目；信息设计同学负责统一图表与索引。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "innovation",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "翻译",
+          "信息设计"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_43",
+      "title": "软件工程课程｜社团活动签到〔演示〕",
+      "fields": {
+        "description": "已有活动创建和签到原型。现各招1人：前端开发同学负责实现活动列表与签到页；软件测试同学负责验证重复签到和失效码。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "前端开发",
+          "软件测试"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_44",
+      "title": "数据库课程｜二手教材流转〔演示〕",
+      "fields": {
+        "description": "已有书籍和交易状态的ER草图。现各招1人：SQL同学负责定义约束与索引；接口联调同学负责实现上架、预留和归还流程。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "SQL",
+          "接口联调"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_45",
+      "title": "交互设计课程｜食堂排队信息展示〔演示〕",
+      "fields": {
+        "description": "已完成现场流程观察和手绘原型。现各招1人：Figma同学负责制作可用性测试原型；用户研究同学负责执行任务观察与记录。周末线上组会，平时分工推进。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "Figma",
+          "用户研究"
+        ],
+        "availability": [],
+        "goal": "积累项目实践",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_46",
+      "title": "数据分析课程｜校园展馆访问趋势〔演示〕",
+      "fields": {
+        "description": "已有匿名访问汇总样例。现各招1人：Python同学负责完成数据清洗；数据可视化同学负责呈现周内趋势和活动差异。周二晚碰进度，周五前交阶段成果。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 5
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "Python",
+          "数据可视化"
+        ],
+        "availability": [],
+        "goal": "争取竞赛奖项",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_47",
+      "title": "机械设计课程｜便携显示器支架〔演示〕",
+      "fields": {
+        "description": "已有支架需求尺寸与材料比较表。现各招1人：SolidWorks同学负责完成装配模型；结构设计同学负责验证限位和承重。每周约4小时，排期可提前协调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 3
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "SolidWorks",
+          "结构设计"
+        ],
+        "availability": [],
+        "goal": "学习提升",
+        "experience": "",
+        "weights": {}
+      }
+    },
+    {
+      "owner": "show_more_lead_48",
+      "title": "新闻采编课程｜校园声音专题〔演示〕",
+      "fields": {
+        "description": "已确定三个访谈场景和采访对象类型。现各招1人：新闻采访同学负责拟提纲并整理引语；音频剪辑同学负责制作三分钟专题。周三晚同步，周末留一次联调。请完善站内个人资料后点击「申请加入」。",
+        "project_type": "course",
+        "status": "recruiting",
+        "max_members": 4
+      },
+      "requirement": {
+        "abilities": [
+          65,
+          72,
+          72,
+          76,
+          69
+        ],
+        "skills": [
+          "新闻采访",
+          "音频剪辑"
+        ],
+        "availability": [],
+        "goal": "完成参赛作品",
+        "experience": "",
+        "weights": {}
+      }
+    }
+  ],
+  "applications": [
+    {
+      "owner": "show_lead_c44f86_01",
+      "applicant": "show_stu_c44f86_01",
+      "message": "意向：数据分析。可以整理问卷并制作 Excel 透视表，详细经历见站内资料。"
+    }
+  ]
+}
